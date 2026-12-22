@@ -1,0 +1,56 @@
+# Particles: fires (flames and smoke) and torches in front of the main scene's camera, in the rain, from the front, then
+# turned away and back (culled particles go on living), then with Particle Limit 250 (F3's P: count drops).
+option clouds OFF
+fly
+/time set 6000
+/gamerule doDaylightCycle false
+/gamerule doFireTick false
+/tp 150 95 250
+wait 6
+/setblock 150 94 250 glass
+fly
+/tp 150 95 250
+look 135 25
+/setblock 143 91 245 netherrack
+/setblock 143 92 245 fire
+/setblock 141 91 244 netherrack
+/setblock 141 92 244 fire
+/setblock 139 91 243 netherrack
+/setblock 139 92 243 fire
+/setblock 137 91 242 netherrack
+/setblock 137 92 242 fire
+/setblock 135 91 241 netherrack
+/setblock 135 92 241 fire
+/setblock 144 91 240 glowstone
+/setblock 144 92 240 torch
+/setblock 142 91 239 glowstone
+/setblock 142 92 239 torch
+/setblock 140 91 238 glowstone
+/setblock 140 92 238 torch
+/setblock 138 91 237 glowstone
+/setblock 138 92 237 torch
+/weather rain
+wait 6
+fly
+/tp 150 95 250
+look 135 25
+wait 2
+screenshot
+f3
+wait 1
+screenshot
+f3
+look -45 25
+wait 3
+look 135 25
+wait 1
+screenshot
+option particleLimit 250
+wait 3
+f3
+wait 1
+screenshot
+f3
+option particleLimit 4000
+/weather clear
+exit

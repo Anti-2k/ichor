@@ -1,0 +1,21 @@
+# The creative inventory's first tab (blocks lit as GUI items) and the survival inventory (the player's model).
+/gamemode 1
+/time set 6000
+/gamerule doDaylightCycle false
+wait 8
+key 18 down
+wait 1
+key 18 up
+wait 3
+screenshot
+close
+wait 1
+/gamemode 0
+wait 2
+key 18 down
+wait 1
+key 18 up
+wait 3
+screenshot
+close
+exit

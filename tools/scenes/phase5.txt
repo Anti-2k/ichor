@@ -1,0 +1,90 @@
+# Phase 5's resource pack formats with tools/phase5_pack.py's pack: the HD font (chat, F3), the button animation (Video
+# Settings), random pigs and a cow named Bessie, Natural Textures (the clay and mycelium rows; OptiFine's own list), the
+# main menu's panorama (after title), custom items (the hotbar, the held sword, the zombie's armor), the creative
+# inventory's custom tab, stained glass as cutout (1.8.9), glowing diamond ore at night (1.8.9), the creeper's custom model (1.8.9). Compare Ichor with the pack against OptiFine with it (lich-forge,
+# -GameSuffix -optifine, -Modes gl); the animation's frame and the mobs' ids aren't in step between runs.
+option naturalTextures true
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/gamerule doMobSpawning false
+/tp 2 200 -9
+wait 6
+fly
+/setblock 2 199 -9 glass
+/setblock -1 198 -3 clay
+/setblock -1 198 -2 grass
+/setblock -1 198 -1 mycelium
+/setblock -1 198 0 grass
+/setblock 0 198 -3 clay
+/setblock 0 198 -2 grass
+/setblock 0 198 -1 mycelium
+/setblock 0 198 0 grass
+/setblock 1 198 -3 clay
+/setblock 1 198 -2 grass
+/setblock 1 198 -1 mycelium
+/setblock 1 198 0 grass
+/setblock 2 198 -3 clay
+/setblock 2 198 -2 grass
+/setblock 2 198 -1 mycelium
+/setblock 2 198 0 grass
+/setblock 3 198 -3 clay
+/setblock 3 198 -2 grass
+/setblock 3 198 -1 mycelium
+/setblock 3 198 0 grass
+/setblock 4 198 -3 clay
+/setblock 4 198 -2 grass
+/setblock 4 198 -1 mycelium
+/setblock 4 198 0 grass
+/setblock 5 198 -3 clay
+/setblock 5 198 -2 grass
+/setblock 5 198 -1 mycelium
+/setblock 5 198 0 grass
+/summon Pig 0 199 0 {NoAI:1b,Attributes:[{Name:generic.movementSpeed,Base:0.0d}]}
+/summon Pig 1.5 199 0 {NoAI:1b,Attributes:[{Name:generic.movementSpeed,Base:0.0d}]}
+/summon Pig 3 199 0 {NoAI:1b,Attributes:[{Name:generic.movementSpeed,Base:0.0d}]}
+/summon Pig 4.5 199 0 {NoAI:1b,Attributes:[{Name:generic.movementSpeed,Base:0.0d}]}
+/summon Cow 0.5 199 -2 {CustomName:"Bessie",Attributes:[{Name:generic.movementSpeed,Base:0.0d}]}
+/summon Cow 4 199 -2 {NoAI:1b,Attributes:[{Name:generic.movementSpeed,Base:0.0d}]}
+/setblock 6 199 -3 stained_glass 14
+/setblock 6 200 -3 stained_glass 11
+/setblock -1 199 -3 diamond_ore
+/setblock -1 200 -3 diamond_ore
+# 1.7.10's /give drops the item at the player's feet: looking down, it lands on the glass block.
+look 0 90
+/give @p minecraft:diamond_sword 1 0 {ench:[{id:16,lvl:1}]}
+/give @p minecraft:stick 1 0 {display:{Name:"Magic"}}
+/give @p minecraft:iron_chestplate 1 0 {ench:[{id:0,lvl:1}]}
+/give @p minecraft:diamond_sword 1 0
+wait 2
+/summon Zombie 5.5 199 -1 {Equipment:[{a:0},{a:0},{a:0},{a:0},{id:306,Count:1,tag:{ench:[{id:0}]}}]}
+/summon Creeper 2.5 199 -5 {NoAI:1b}
+/tp 2.5 200 -8.5
+land
+look 0 30
+wait 3
+screenshot
+f3
+wait 1
+screenshot
+f3
+video
+wait 1
+screenshot
+wait 1
+screenshot
+close
+key 18 down
+wait 1
+key 18 up
+wait 1
+screenshot
+close
+/time set 18000
+wait 2
+screenshot
+title
+wait 3
+screenshot
+exit

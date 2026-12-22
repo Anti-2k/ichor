@@ -1,0 +1,44 @@
+# Flying fast in a straight line over new terrain (40 blocks a second, as /tp steps), logging the frame rate: what
+# building chunk sections costs while moving. The world is created fresh, so the integrated server generates as well.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 0 100 0
+look 0 20
+wait 10
+fly
+fps
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+fps
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+fps
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+fps
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+fps
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+fps
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+/tp ~ ~ ~20
+fps
+wait 2
+fps
+exit

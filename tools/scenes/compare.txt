@@ -1,0 +1,29 @@
+fly
+/time set 6000
+/weather clear
+/tp 150 95 250
+look 135 25
+wait 6
+# Again, now that the chunks are there: the client lets the player sink while they load, and landing on a
+# block turns flying off, so the camera would end up wherever loading was slow enough to drop it.
+fly
+/tp 150 95 250
+look 135 25
+# Only now: 1.7.10's /give drops the item at the player to be picked up, which a player still moving can miss.
+/give @p diamond_sword
+/give @p grass 1
+/give @p chest 1
+/give @p torch 1
+/give @p glass 1
+wait 2
+/time set 6000
+wait 1
+screenshot
+f3
+wait 1
+screenshot
+f3
+/time set 18000
+wait 2
+screenshot
+exit

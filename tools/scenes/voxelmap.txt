@@ -1,0 +1,37 @@
+# VoxelMap in Blightfall (LiteLoader's HUD and world events, which the mod's Mixins must leave a place for): its minimap
+# in the corner and a waypoint in the world, with HUD Frame Rate on and off, then the Brightness slider: at night, at
+# Bright and at 1200%. The minimap has to be there in every shot but the settings screen's.
+# Needs what blightfall.txt needs (-GameSuffix -blightfall, -WorldTemplate, -Extra "--jvm-arg -Xmx6G").
+option clouds OFF
+/gamemode 1
+/difficulty 0
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 800 120 1000
+look 286 8
+/newWaypoint x:900,z:970,y:120
+wait 1
+close
+wait 35
+screenshot
+option hudFrameRate 0
+wait 2
+screenshot
+option hudFrameRate 30
+/time set 18000
+wait 4
+screenshot
+resize 1600 900
+wait 2
+video
+wait 1
+# General: Brightness, the second row, its slider's right end (GUI scale Auto, as settings.txt).
+click 358 63
+wait 1
+screenshot
+close
+wait 3
+screenshot
+exit

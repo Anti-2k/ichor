@@ -1,0 +1,78 @@
+# Connected textures without a pack: OptiFine's built-in rules (glass, stained glass, their panes, sandstone; its
+# bookshelf rule is left out) against OptiFine with no pack (lich-forge, -GameSuffix -optifine, -Modes gl).
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 4 200 -9
+wait 6
+fly
+/setblock 4 199 -9 glass
+/setblock -6 199 0 glass
+/setblock -6 200 0 glass
+/setblock -6 201 0 glass
+/setblock -5 199 0 glass
+/setblock -5 200 0 glass
+/setblock -5 201 0 glass
+/setblock -4 199 0 glass
+/setblock -4 200 0 glass
+/setblock -4 201 0 glass
+/setblock -2 199 0 stained_glass 14
+/setblock -2 200 0 stained_glass 14
+/setblock -2 201 0 stained_glass 14
+/setblock -1 199 0 stained_glass 14
+/setblock -1 200 0 stained_glass 14
+/setblock -1 201 0 stained_glass 14
+/setblock 0 199 0 stained_glass 14
+/setblock 0 200 0 stained_glass 14
+/setblock 0 201 0 stained_glass 14
+/setblock 2 199 0 glass_pane
+/setblock 2 200 0 glass_pane
+/setblock 2 201 0 glass_pane
+/setblock 3 199 0 glass_pane
+/setblock 3 200 0 glass_pane
+/setblock 3 201 0 glass_pane
+/setblock 4 199 0 glass_pane
+/setblock 4 200 0 glass_pane
+/setblock 4 201 0 glass_pane
+/setblock 6 199 0 stained_glass_pane 11
+/setblock 6 200 0 stained_glass_pane 11
+/setblock 6 201 0 stained_glass_pane 11
+/setblock 7 199 0 stained_glass_pane 11
+/setblock 7 200 0 stained_glass_pane 11
+/setblock 7 201 0 stained_glass_pane 11
+/setblock 8 199 0 stained_glass_pane 11
+/setblock 8 200 0 stained_glass_pane 11
+/setblock 8 201 0 stained_glass_pane 11
+/setblock 10 199 0 sandstone
+/setblock 10 200 0 sandstone
+/setblock 10 201 0 sandstone
+/setblock 11 199 0 sandstone
+/setblock 11 200 0 sandstone
+/setblock 11 201 0 sandstone
+/setblock 13 199 0 bookshelf
+/setblock 13 200 0 bookshelf
+/setblock 13 201 0 bookshelf
+/setblock 14 199 0 bookshelf
+/setblock 14 200 0 bookshelf
+/setblock 14 201 0 bookshelf
+# Standing on the glass block, not flying: flying widens the field of view.
+/tp 4.5 200 -8.5
+land
+look 0 0
+# The chat fades after 10 seconds.
+wait 11
+screenshot
+look 40 0
+wait 1
+screenshot
+look -40 -30
+wait 1
+screenshot
+# Close up in front of the glass pane.
+/setblock 3 199 -3 glass
+/tp 3.5 200 -2.5
+look 0 0
+wait 2
+screenshot
+exit

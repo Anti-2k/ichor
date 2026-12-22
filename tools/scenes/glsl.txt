@@ -1,0 +1,32 @@
+# Mods' GLSL programs (gl.Programs) in Blightfall: Botania's creative mana pool (its mana drawn with the mana_pool
+# shader) and mana pylons (pylon_glow), placed in front of the player in the middle of the map's island, by day and
+# at night. Needs what blightfall.txt needs (-GameSuffix -blightfall, -WorldTemplate, -Extra "--jvm-arg -Xmx6G").
+option clouds OFF
+/gamemode 1
+/difficulty 0
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 800 120 1000
+fly
+# A teleport before flying leaves the player wherever it had fallen to by then: again, flying.
+wait 1
+/tp 800 120 1000
+# Facing south (+z), the blocks a few blocks ahead at eye height.
+look 0 20
+/setblock 800 120 1003 Botania:pool 1
+/setblock 798 121 1003 Botania:pylon 0
+/setblock 802 121 1003 Botania:pylon 1
+/setblock 800 121 1005 Botania:pylon 2
+wait 40
+look 0 20
+wait 1
+screenshot
+look 20 35
+wait 3
+screenshot
+/time set 18000
+look 0 20
+wait 4
+screenshot
+exit

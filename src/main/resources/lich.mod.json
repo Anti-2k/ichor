@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "ichor",
+  "version": "${version}",
+  "name": "Ichor",
+  "description": "Draws the game with Vulkan instead of OpenGL (Windows and Linux), with a faster renderer and more video settings.",
+  "authors": ["Anti-2k"],
+  "minecraft": ["1.7.10", "1.8.9"],
+  "depends": {
+    "lich": ">=0.4.1",
+    "forge": "optional"
+  },
+  "entrypoints": {
+    "preLaunch": ["dev.lich.ichor.Ichor"]
+  },
+  "javaVersion": 25,
+  "versions": {
+    "1.7.10": {
+      "entrypoints": {
+        "preLaunch": ["dev.lich.ichor.v1_7_10.PreLaunch"],
+        "client": ["dev.lich.ichor.v1_7_10.Client"]
+      },
+      "mixins": ["mixins.ichor.1_7_10.json"],
+      "accessWidener": "ichor.1_7_10.aw"
+    },
+    "1.8.9": {
+      "entrypoints": { "client": ["dev.lich.ichor.v1_8_9.Client"] },
+      "mixins": ["mixins.ichor.1_8_9.json"],
+      "accessWidener": "ichor.1_8_9.aw"
+    }
+  }
+}

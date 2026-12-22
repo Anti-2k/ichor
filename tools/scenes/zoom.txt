@@ -1,0 +1,19 @@
+# The Zoom key (C): the view without and with it held.
+fly
+/time set 6000
+/weather clear
+/tp 150 110 250
+look 270 10
+wait 8
+fly
+/tp 150 110 250
+look 270 10
+wait 2
+screenshot
+key 46 down
+wait 2
+screenshot
+key 46 up
+wait 2
+screenshot
+exit

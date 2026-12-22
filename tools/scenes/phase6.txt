@@ -1,0 +1,83 @@
+# Phase 6's settings. Things float in the air in front of the main scene's camera: a beacon on its base, an enchanting
+# table, an (empty) item frame and a painting on stone blocks, an armor stand (1.8.9; 1.7.10 has none, the command fails),
+# a pig with a name tag on a stone block (1.7.10 has no NoAI, so it may walk off). 1.8.9 shows neither the pig's tag
+# nor the painting, with OptiFine and no patches too (the game's, not the mod's); 1.7.10 shows the tag. Shots: all shown; each kind turned
+# off (beacon beams, the book, item frames, paintings, armor stands, name tags); Fog Overworld at 4 chunks; the FPS
+# overlay extended in the top right corner; F3 with an F3 Update Interval of 1 s; FXAA and 4x MSAA (Vulkan only: with OpenGL
+# the setting does nothing); Water and Translucent Blocks Fast over the sea.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/gamerule doMobSpawning false
+# A block to stand on: a player who stops flying falls.
+/setblock 150 114 250 glass
+/tp 150 115 250
+wait 6
+fly
+/tp 150 115 250
+look 135 5
+/fill 146 108 238 148 108 240 iron_block
+/setblock 147 109 239 beacon
+/setblock 141 112 239 enchanting_table
+/setblock 143 113 243 stone
+/summon ItemFrame 143 113 244 {TileX:143,TileY:113,TileZ:244,Facing:0,Direction:0}
+/setblock 140 113 243 stone
+/summon Painting 140 113 244 {TileX:140,TileY:113,TileZ:244,Facing:0,Direction:0,Motive:Kebab}
+/summon ArmorStand 138.5 111 246.5 {NoGravity:1b,ShowArms:1b}
+/setblock 145 111 245 stone
+/summon Pig 145.5 112 245.5 {CustomName:Tagged,CustomNameVisible:1b,NoAI:1b}
+wait 6
+fly
+/tp 150 115 250
+look 135 5
+wait 2
+screenshot
+option beaconBeams false
+option enchantingBook false
+option itemFrames false
+option paintings false
+option armorStands false
+option nameTags 0
+wait 1
+screenshot
+option beaconBeams true
+option enchantingBook true
+option itemFrames true
+option paintings true
+option armorStands true
+option nameTags 64
+option fogOverworld 4
+wait 2
+screenshot
+option fogOverworld 0
+option fpsOverlay EXTENDED
+option fpsCorner TOP_RIGHT
+wait 2
+screenshot
+option fpsOverlay OFF
+f3
+option steadyDebug 20
+wait 2
+screenshot
+f3
+option antialiasing FXAA
+wait 2
+screenshot
+option antialiasing MSAA_4
+wait 2
+screenshot
+option antialiasing OFF
+# Water and Translucent Blocks Fast, looking down at the sea.
+option water FAST
+option translucentBlocks FAST
+/tp 0 80 0
+fly
+/tp 0 80 0
+look 0 60
+wait 4
+screenshot
+option water DEFAULT
+option translucentBlocks DEFAULT
+exit

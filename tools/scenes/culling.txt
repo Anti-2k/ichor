@@ -1,0 +1,63 @@
+# Places where occlusion culling (1.7.10's chunk.Culling, 1.8.9's own) could leave out a section the camera sees:
+# compare a run against one with -Dichor.option.occlusionCulling=false (-Label), the shots should be the same.
+# Above the world's top (the walk starts from the top layer), below its bottom, inside stone, on the ground looking
+# along it, and in third person (the camera behind the player, in another section). Every /tp is followed by fly:
+# a player that landed somewhere isn't flying any more, and would fall (or die in the void below the world).
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 150 95 250
+look 135 25
+wait 6
+# Again, now that the chunks are there (see compare.txt).
+fly
+/tp 150 95 250
+look 135 25
+wait 3
+screenshot
+# Along the ground, towards the horizon.
+/tp 150 75 250
+fly
+/tp 150 75 250
+look 200 5
+wait 4
+screenshot
+# High above the world, looking down at it.
+/tp 150 300 250
+fly
+/tp 150 300 250
+look 135 60
+wait 4
+screenshot
+# Below the world, looking up at its underside.
+/tp 150 -20 250
+fly
+/tp 150 -20 250
+look 135 -60
+wait 4
+screenshot
+# Inside the stone: only the block around the camera, from inside, and what's open beside it.
+/tp 150 30 250
+fly
+/tp 150 30 250
+look 135 0
+wait 4
+screenshot
+look 0 -80
+wait 1
+screenshot
+# Third person, back on the ground: behind the player, then in front looking back.
+/tp 150 95 250
+fly
+/tp 150 95 250
+look 135 25
+view 1
+wait 3
+screenshot
+view 2
+wait 1
+screenshot
+view 0
+exit

@@ -1,0 +1,12 @@
+.idea/
+.vscode/
+/build/
+/.gradle/
+.kotlin/
+*.log
+*.iml
+# The old Lich scratch copy, replaced by ../lich and its worktrees; ignored until it's deleted.
+/lich/
+# devlaunch game directories (-Plich.gameDir): mods, worlds, screenshots, logs.
+/run/
+.claude

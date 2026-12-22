@@ -1,0 +1,25 @@
+# Frame rates: the compare.txt view, then F3's counter every two seconds. Run with compare.ps1 -Uncapped.
+fly
+/time set 6000
+/weather clear
+/tp 150 95 250
+look 135 25
+wait 6
+# Again, now that the chunks are there (see compare.txt).
+fly
+/tp 150 95 250
+look 135 25
+# The chunks around finish meshing (about 30 s at render distance 12).
+wait 40
+fps
+wait 2
+fps
+wait 2
+fps
+wait 2
+fps
+wait 2
+fps
+wait 2
+fps
+exit

@@ -1,0 +1,70 @@
+# How signs and item frames look: text of every kind (colours, styles, obfuscated letters, letters of the Unicode font,
+# empty lines), standing signs turned all ways, Sign Text Distance, frames empty, with items and with turned maps.
+# Against OpenGL, and against -Extra "--jvm-arg -Dichor.option.fastSignText=false --jvm-arg
+# -Dichor.option.fastItemFrames=false" with -Label: the shots should be the same but for the obfuscated letters.
+# An item frame is summoned at its place on 1.8.9; on 1.7.10 its Tile is the block it hangs on. Commands stay under 100
+# characters, as the chat cuts them there.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/gamerule doMobSpawning false
+/tp 150 131 250
+look 0 0
+wait 6
+/setblock 150 129 250 glass
+/tp 150 131 250
+repeat 12 6 /setblock {144+i} {128+j} 256 stone
+repeat 12 1 /setblock {144+i} 127 254 stone
+wait 2
+repeat 12 1 /setblock {144+i} 133 255 wall_sign 2 replace {Text1:"Row one",Text2:"",Text3:"Third {i}"}
+1.8.9: /setblock 144 132 255 wall_sign 2 replace {Text1:"{text:Red,color:red}"}
+1.8.9: /blockdata 144 132 255 {Text2:"{text:Bold,bold:true}",Text3:"{text:Under,underlined:true}"}
+1.8.9: /blockdata 144 132 255 {Text4:"{text:Strike,strikethrough:true}"}
+1.8.9: /setblock 146 132 255 wall_sign 2 replace {Text1:"{text:Italic,italic:true,color:blue}"}
+1.8.9: /blockdata 146 132 255 {Text3:"{text:Gold,color:gold,extra:[{text:Aqua,color:aqua}]}"}
+1.8.9: /setblock 152 132 255 wall_sign 2 replace {Text1:"{text:Magic,obfuscated:true}"}
+1.7.10: /setblock 144 132 255 wall_sign 2 replace {Text1:"Plain",Text2:"iiiiiiiiiiiiiii",Text4:"..."}
+1.7.10: /setblock 146 132 255 wall_sign 2 replace {Text3:"WWWWWWWWWWWWWWW"}
+/setblock 148 132 255 wall_sign 2 replace {Text1:"Žluťoučký kůň",Text2:"Привет мир",Text4:"漢 ab"}
+/setblock 150 132 255 wall_sign 2
+repeat 12 1 /setblock {144+i} 128 254 standing_sign {i} replace {Text1:"Turned",Text2:"{i}",Text4:"last"}
+wait 2
+maps 4
+1.7.10: repeat 4 1 /summon ItemFrame {144+i} 130 255 {Dir:0,TileX:{144+i},TileY:130,TileZ:256,ItemRotation:{i},Item:{id:358}}
+1.8.9: repeat 4 1 /summon ItemFrame {144+i} 130 255 {Direction:2,ItemRotation:{i},Item:{id:358}}
+1.7.10: repeat 4 1 /summon ItemFrame {149+i} 130 255 {Dir:0,TileX:{149+i},TileY:130,TileZ:256,ItemRotation:{i},Item:{id:276}}
+1.8.9: repeat 4 1 /summon ItemFrame {149+i} 130 255 {Direction:2,ItemRotation:{i},Item:{id:276}}
+1.7.10: /summon ItemFrame 154 130 255 {Dir:0,TileX:154,TileY:130,TileZ:256,Item:{id:1}}
+1.8.9: /summon ItemFrame 154 130 255 {Direction:2,Item:{id:1}}
+1.7.10: /summon ItemFrame 155 130 255 {Dir:0,TileX:155,TileY:130,TileZ:256}
+1.8.9: /summon ItemFrame 155 130 255 {Direction:2}
+wait 3
+# Standing on the glass ended the flight: again in the air beside it.
+/tp 149 131 248
+fly
+/tp 149 129.5 250
+look 0 0
+wait 6
+screenshot
+/tp 146 130 252
+look 0 -10
+wait 4
+screenshot
+/tp 152 128 252
+look 0 10
+wait 4
+screenshot
+/tp 149 130 259
+look 180 20
+wait 4
+screenshot
+/tp 149 129.5 246
+look 0 0
+option signText 8
+wait 4
+screenshot
+option signText 0
+wait 2
+screenshot

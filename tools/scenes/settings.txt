@@ -1,0 +1,43 @@
+# The mod's video settings screen: the tabs, staged changes (a click, a slider), Undo, the search, a GUI scale change
+# applied (and put back), and Done.
+# Coordinates are GUI coordinates of a 1600x900 window at GUI scale Auto (533x300): the sidebar's tabs start at y 28,
+# 16 apart; the list starts at y 22: a group's heading 14 high, its rows 18, 5 between groups; Undo, Apply and Done at x 367, 421 and 475,
+# y 276, 50 wide.
+wait 2
+resize 1600 900
+wait 2
+video
+wait 1
+screenshot
+# Quality, then Dynamic Lights (the second group's second row) clicked twice: OFF -> Fast -> Fancy, staged.
+click 20 52
+wait 1
+click 200 135
+click 200 135
+wait 1
+screenshot
+# Sky & Weather, then Fog Start's slider (the third group's fourth row) near its right end.
+click 20 68
+wait 1
+click 350 244
+wait 1
+screenshot
+# Undo.
+click 392 284
+wait 1
+screenshot
+# The search, then GUI Scale (the first result under the General heading) to Small, applied.
+type gui
+wait 1
+screenshot
+click 200 45
+click 446 284
+wait 2
+screenshot
+# At GUI scale Small the screen is 1600x900: GUI Scale back to Auto (a right click), then Done.
+click 200 45 1
+wait 1
+click 1560 884
+wait 2
+screenshot
+exit

@@ -1,0 +1,32 @@
+# Clouds from below, at the horizon, from inside the layer, from above and at sunset (1.7.10 and 1.8.9 have them at
+# y 128.33 to 132.33). Compare the cached clouds with the game's own: -Extra "--jvm-arg -Dichor.debug.vanillaClouds=true".
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 150 110 250
+look 135 -30
+wait 8
+fly
+/tp 150 110 250
+look 135 -30
+wait 2
+screenshot
+look 45 -8
+wait 1
+screenshot
+/tp 150 130 250
+fly
+look 135 0
+wait 2
+screenshot
+/tp 150 150 250
+fly
+look 135 30
+wait 2
+screenshot
+/time set 12500
+look 270 -5
+wait 2
+screenshot
+exit

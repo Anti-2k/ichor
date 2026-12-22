@@ -1,0 +1,15 @@
+# The window minimized for a while: the game goes on drawing without swapping, and the renderer must still end its
+# frames (the stats lines go on, the stream stays small, no frame over 20 ms when it ends). Vulkan only; the window
+# stays down until the game quits.
+option clouds OFF
+fly
+/tp 150 95 250
+look 135 25
+wait 20
+fps
+minimize
+wait 3
+fps
+wait 10
+fps
+exit

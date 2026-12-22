@@ -1,0 +1,74 @@
+# OptiFine resource-pack features, to compare a run with OptiFine (lich-forge, -GameSuffix -optifine, -Modes gl) against
+# Ichor with the same resource pack (-ResourcePacks). Builds test blocks in the sky over seed 1's spawn, so no
+# terrain is in the way: connected glass, bookshelves, sandstone, stained glass and panes; then the hotbar's items
+# (custom item textures), the sky and fog colours by day, and the light map at night.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 0 200 -9
+wait 6
+fly
+/setblock 0 199 -9 glass
+/setblock -7 199 0 glass
+/setblock -7 200 0 glass
+/setblock -7 201 0 glass
+/setblock -6 199 0 glass
+/setblock -6 200 0 glass
+/setblock -6 201 0 glass
+/setblock -5 199 0 glass
+/setblock -5 200 0 glass
+/setblock -5 201 0 glass
+/setblock -4 199 0 glass
+/setblock -4 200 0 glass
+/setblock -4 201 0 glass
+/setblock -3 199 0 glass
+/setblock -3 200 0 glass
+/setblock -3 201 0 glass
+/setblock -2 199 0 bookshelf
+/setblock -2 200 0 bookshelf
+/setblock -2 201 0 bookshelf
+/setblock -1 199 0 bookshelf
+/setblock -1 200 0 bookshelf
+/setblock -1 201 0 bookshelf
+/setblock 0 199 0 bookshelf
+/setblock 0 200 0 bookshelf
+/setblock 0 201 0 bookshelf
+/setblock 1 199 0 sandstone
+/setblock 1 200 0 sandstone
+/setblock 1 201 0 sandstone
+/setblock 2 199 0 stained_glass 14
+/setblock 2 200 0 stained_glass 14
+/setblock 2 201 0 stained_glass 14
+/setblock 3 199 0 stained_glass 14
+/setblock 3 200 0 stained_glass 14
+/setblock 3 201 0 stained_glass 14
+/setblock 4 199 0 stained_glass 14
+/setblock 4 200 0 stained_glass 14
+/setblock 4 201 0 stained_glass 14
+/setblock 5 200 0 glass_pane
+/setblock 6 200 0 glass_pane
+/setblock 7 200 0 glass_pane
+/setblock 5 201 0 glass_pane
+/setblock 6 201 0 glass_pane
+/setblock 7 201 0 glass_pane
+# Standing on the glass block, not flying: flying widens the field of view.
+/tp 0.5 200 -8.5
+land
+look 0 0
+/give @p diamond_sword
+/give @p bow
+/give @p potion 1 16421
+/give @p golden_apple
+/give @p ender_pearl
+# The chat fades after 10 seconds.
+wait 11
+screenshot
+look 0 70
+wait 1
+screenshot
+look 0 0
+/time set 18000
+wait 2
+screenshot
+exit

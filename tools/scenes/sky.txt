@@ -1,0 +1,34 @@
+# Custom skies (tools/sky_pack.py's test pack): the numbered box up, at the horizon each way, then the stars layer at
+# night, rotated with the sun.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 150 110 250
+look 0 -60
+wait 8
+fly
+/tp 150 110 250
+look 0 -89
+wait 2
+screenshot
+look 0 0
+wait 1
+screenshot
+look 90 0
+wait 1
+screenshot
+look 180 0
+wait 1
+screenshot
+look 270 0
+wait 1
+screenshot
+/time set 18000
+look 0 -45
+wait 2
+screenshot
+option customSky false
+wait 1
+screenshot
+exit

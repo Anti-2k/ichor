@@ -1,0 +1,61 @@
+# The ids a shader pack gets (tools/ids_pack.py; -Modes vk -Extra "--jvm-arg -Dichor.debug.shaderPack=<its zip>").
+# Things are painted by id: red 10001, green 10002, blue 10003, yellow 10004, magenta 10005, cyan 10006, dark grey none
+# (a block without one: lighter the higher its metadata).
+# Shot 1, the front row from left to right: grass (red), a double plant (red, green on top), snow of one layer (red) and
+# of three (yellow), red wool (yellow), black wool (lighter grey), glowstone (green), leaves (magenta). The sword in the hand: yellow.
+# Shot 2: an enchanting table's book (blue, the table too), a sign (yellow), a chest (cyan as a block, its lid too when
+# it's opened); a cow (red), an iron golem (green) and a pig (dark grey); a dropped item (blue).
+# Shot 3: the same; on 1.8.9 a moment after the golem was hurt, orange. Shot 4: a stick in the hand, magenta.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doMobSpawning false
+/tp 0 200 0
+wait 3
+1.8.9:/fill -8 198 -12 8 198 2 stone
+1.7.10:repeat 11 8 /setblock {-5+i} 198 {-7+j} stone
+1.7.10:wait 12
+fly
+/tp 0 199 0
+look 180 20
+/give @p diamond_sword
+wait 1
+1.8.9:/setblock -4 198 -5 grass
+1.7.10:/setblock -4 198 -5 grass
+/setblock -3 198 -5 grass
+wait 1
+/setblock -4 199 -5 tallgrass 1
+/setblock -3 199 -5 double_plant 2
+/setblock -3 200 -5 double_plant 8
+/setblock -2 199 -5 snow_layer 0
+/setblock -1 199 -5 snow_layer 2
+/setblock 0 199 -5 wool 14
+/setblock 1 199 -5 wool 15
+/setblock 2 199 -5 glowstone
+/setblock 3 199 -5 leaves 4
+wait 3
+screenshot
+/setblock -4 199 -5 air
+/setblock -3 200 -5 air
+/setblock -3 199 -5 air
+/setblock -2 199 -5 enchanting_table
+/setblock -1 199 -5 standing_sign 0
+/setblock 0 199 -5 chest 3
+/setblock 1 199 -5 air
+/setblock 2 199 -5 air
+/setblock 3 199 -5 air
+/summon Cow -4 199 -5
+/summon VillagerGolem 3 199 -6
+/summon Pig 1 199 -4
+/summon Item -1 199 -3 {Item:{id:"minecraft:brick",Count:1}}
+1.7.10:/summon Item -1 199 -3 {Item:{id:336,Count:1}}
+wait 2
+screenshot
+1.8.9:/effect @e[type=VillagerGolem,r=12] instant_damage 1 0
+screenshot
+/clear
+/give @p stick
+wait 1
+screenshot
+exit

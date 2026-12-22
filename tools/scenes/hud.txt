@@ -1,0 +1,35 @@
+# Frame rates with text and GUI on screen: the bench.txt view with F3 open, then the creative inventory open on its
+# search tab (every item drawn as an icon). Run with compare.ps1 -Uncapped.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/tp 150 95 250
+look 135 25
+wait 6
+fly
+/tp 150 95 250
+look 135 25
+wait 30
+fps
+wait 2
+fps
+wait 2
+fps
+f3
+wait 2
+fps
+wait 2
+fps
+wait 2
+fps
+f3
+key 18 down
+key 18 up
+wait 2
+fps
+wait 2
+fps
+wait 2
+fps
+exit

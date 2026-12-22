@@ -1,0 +1,98 @@
+# Fast Chests (chests baked into the chunk mesh): every kind of chest in the air, near and far, one
+# opened and shut again. Run against -Extra "--jvm-arg -Dichor.option.fastChests=false" (-Label): the game's
+# renderer draws them all, and the shots should be the same but for texture filtering far away (the baked chests use
+# the block atlas' mipmaps). Clouds off: they move between the two runs.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/gamerule doMobSpawning false
+option clouds OFF
+/tp 207 206 214
+wait 6
+/setblock 207 204 214 glass
+/tp 207 205 214
+/setblock 200 201 200 chest 2
+/setblock 202 201 200 chest 3
+/setblock 204 201 200 chest 4
+/setblock 206 201 200 chest 5
+/setblock 208 201 200 trapped_chest 3
+/setblock 210 201 200 ender_chest 2
+/setblock 212 201 200 ender_chest 3
+/setblock 214 201 200 ender_chest 4
+/setblock 200 201 203 chest 3
+/setblock 201 201 203 chest 3
+/setblock 203 201 203 chest 2
+/setblock 204 201 203 chest 2
+/setblock 206 201 203 chest 4
+/setblock 206 201 204 chest 4
+/setblock 208 201 203 chest 5
+/setblock 208 201 204 chest 5
+/setblock 210 201 203 trapped_chest 3
+/setblock 211 201 203 trapped_chest 3
+/setblock 213 201 203 chest 3
+/setblock 214 201 203 trapped_chest 3
+/setblock 200 201 207 chest 3
+/setblock 202 200 207 stone
+/setblock 202 201 207 torch 5
+wait 4
+/tp 207.5 205 214.5
+fly
+/tp 207.5 205 214.5
+look 180 35
+wait 3
+screenshot
+# From the other side and from above.
+/tp 207.5 204 194.5
+fly
+/tp 207.5 204 194.5
+look 0 35
+wait 3
+screenshot
+/tp 207.5 212 204.5
+fly
+/tp 207.5 212 204.5
+look 180 80
+wait 3
+screenshot
+# Far away: the mipmaps.
+/tp 207.5 215 240.5
+fly
+/tp 207.5 215 240.5
+look 180 25
+wait 3
+screenshot
+# A large chest opened (drawn by the game's renderer while open, behind its screen), then shut again (baked once
+# its lid is down); then a small chest and an ender chest opened and shut, and all of them seen again as in the first
+# shot. Each is opened from close by: the server takes a click only within 6 blocks in creative.
+/tp 200.5 203 205.5
+fly
+/tp 200.5 203 205.5
+look 140 40
+wait 2
+use 200 201 203
+wait 2
+screenshot
+close
+wait 3
+screenshot
+/tp 204.5 203 202.5
+fly
+/tp 204.5 203 202.5
+use 204 201 200
+wait 1
+close
+/tp 210.5 203 202.5
+fly
+/tp 210.5 203 202.5
+use 210 201 200
+wait 1
+close
+wait 3
+/tp 207.5 205 214.5
+fly
+/tp 207.5 205 214.5
+look 180 35
+wait 3
+screenshot
+exit

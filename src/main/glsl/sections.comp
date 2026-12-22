@@ -1,0 +1,98 @@
+#version 450
+// Chunk sections' draws, worked out on the GPU (dev.lich.ichor.vk.SectionDraws): for each section the game
+// drew this frame (a job: the modelview its list was called at and the section's slot in the table), the draw's own
+// data (as dev.lich.ichor.vk.Uniforms.writeDraw writes it for the vertex shader) and seven indexed indirect
+// commands, one per group of the section's quads by the way they face (dev.lich.ichor.gl.Terrain.Faces), those
+// whose fronts the camera can't see with no indices. The layouts are SectionDraws' too; keep the two in step.
+
+layout(local_size_x = 64) in;
+
+struct Section {
+    vec4 column0; // the list's matrix: three columns and the translation (affine)
+    vec4 column1;
+    vec4 column2;
+    vec4 column3;
+    vec4 planes; // down, up, north, south: where each way's quads can be seen from (Terrain.Faces)
+    vec2 planesWestEast;
+    uint firstVertex; // in the compact terrain buffer
+    uint attributes;
+    uvec4 counts; // vertices of the groups down, up, north, south
+    uvec4 countsRest; // west, east, the rest; w unused
+};
+
+struct Job {
+    mat4 modelview; // the current matrix when the list was called
+    uint section;
+    uint batch;
+    uint pad0;
+    uint pad1;
+};
+
+struct Batch {
+    vec4 color; // the current colour and lightmap coordinate, as for any draw
+    vec2 texCoord1;
+    uint flags; // 1: faces may be left out (back faces culled as OpenGL's defaults do, Face Culling on)
+    uint pad;
+};
+
+struct Draw {
+    mat4 modelview;
+    vec4 color;
+    int attributes;
+    int pad;
+    vec2 texCoord1;
+};
+
+layout(std430, set = 0, binding = 0) readonly buffer Sections { Section sections[]; };
+layout(std430, set = 0, binding = 1) readonly buffer Jobs { Job jobs[]; };
+layout(std430, set = 0, binding = 2) readonly buffer Batches { Batch batches[]; };
+layout(std430, set = 0, binding = 3) writeonly buffer Draws { Draw draws[]; };
+layout(std430, set = 0, binding = 4) writeonly buffer Commands { uint commands[]; };
+
+layout(push_constant) uniform Range {
+    uint first;
+    uint count;
+} range;
+
+const float MARGIN = 0.125;
+
+void main() {
+    if (gl_GlobalInvocationID.x >= range.count) {
+        return;
+    }
+    uint index = range.first + gl_GlobalInvocationID.x;
+    Job job = jobs[index];
+    Section s = sections[job.section];
+    Batch batch = batches[job.batch];
+    mat4 local = mat4(vec4(s.column0.xyz, 0.0), vec4(s.column1.xyz, 0.0), vec4(s.column2.xyz, 0.0), vec4(s.column3.xyz, 1.0));
+    mat4 m = job.modelview * local;
+    draws[index] = Draw(m, batch.color, int(s.attributes), 0, batch.texCoord1);
+
+    uint visible = 0x7Fu;
+    // Where the camera is in the section's coordinates (an affine modelview that keeps the winding, else every group).
+    mat3 linear = mat3(m);
+    if ((batch.flags & 1u) != 0u && m[0][3] == 0.0 && m[1][3] == 0.0 && m[2][3] == 0.0 && m[3][3] == 1.0
+            && determinant(linear) > 0.0) {
+        vec3 camera = -(inverse(linear) * m[3].xyz);
+        visible = 1u << 6;
+        visible |= camera.y < s.planes.x + MARGIN ? 1u : 0u;
+        visible |= camera.y > s.planes.y - MARGIN ? 2u : 0u;
+        visible |= camera.z < s.planes.z + MARGIN ? 4u : 0u;
+        visible |= camera.z > s.planes.w - MARGIN ? 8u : 0u;
+        visible |= camera.x < s.planesWestEast.x + MARGIN ? 16u : 0u;
+        visible |= camera.x > s.planesWestEast.y - MARGIN ? 32u : 0u;
+    }
+
+    uint vertex = s.firstVertex;
+    uint at = index * 35u;
+    for (uint group = 0u; group < 7u; group++) {
+        uint count = group < 4u ? s.counts[group] : s.countsRest[group - 4u];
+        commands[at] = (visible >> group & 1u) != 0u ? count / 4u * 6u : 0u; // index count: quads as two triangles
+        commands[at + 1u] = 1u; // instances
+        commands[at + 2u] = 0u; // first index
+        commands[at + 3u] = vertex; // vertex offset
+        commands[at + 4u] = index; // first instance: the draw's data
+        vertex += count;
+        at += 5u;
+    }
+}

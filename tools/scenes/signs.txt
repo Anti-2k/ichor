@@ -1,0 +1,42 @@
+# A wall of 288 signs with text, then a wall of 288 item frames with maps (each its own map, so its own texture), looked at
+# for a while each: what sign text and maps cost the render thread (with a JFR recording: -Extra with
+# -XX:StartFlightRecording). High above the terrain, with glass under the camera, which would fall while chunks load.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/gamerule doMobSpawning false
+/tp 150 131 250
+look 0 0
+wait 6
+/setblock 150 129 250 glass
+/setblock 150 129 263 glass
+/tp 150 131 250
+repeat 24 12 /setblock {138+i} {125+j} 262 stone
+wait 2
+repeat 24 12 /setblock {138+i} {125+j} 261 wall_sign 2 replace {Text1:"Hello",Text2:"world",Text3:"sign",Text4:"{n}"}
+wait 3
+fly
+/tp 150 131 250
+look 0 0
+wait 12
+screenshot
+fps
+wait 20
+fps
+maps 288
+repeat 24 12 /setblock {138+i} {125+j} 276 stone
+wait 2
+# An item frame's Tile is the block it hangs on in 1.7.10, and its own in 1.8.9 (which still reads 1.7.10's Direction and
+# numeric item ids).
+1.7.10: repeat 24 12 /summon ItemFrame {138+i} {125+j} 275 {Direction:2,TileX:{138+i},TileY:{125+j},TileZ:276,Item:{id:358,Damage:{n}}}
+1.8.9: repeat 24 12 /summon ItemFrame {138+i} {125+j} 275 {Direction:2,TileX:{138+i},TileY:{125+j},TileZ:275,Item:{id:358,Damage:{n}}}
+fly
+/tp 150 131 263
+look 0 0
+wait 12
+screenshot
+fps
+wait 20
+fps

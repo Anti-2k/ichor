@@ -1,0 +1,48 @@
+# Animated textures: lava and water on stone, fire and a nether portal in the air, a clock and a compass in the
+# hotbar and the hand; shot a second apart near (level 0 of the atlas) and from far off (its mip levels), to check the
+# frames the GPU copies into the atlas (gl.SpriteFrames). The frames don't line up in time between runs: compare by eye.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 208 204 196
+wait 6
+/setblock 208 202 196 glass
+/tp 208 203 196
+look 0 15
+/setblock 205 200 201 stone
+/setblock 211 200 201 stone
+/setblock 205 201 201 lava
+/setblock 211 201 201 water
+/setblock 208 201 202 netherrack
+/setblock 208 202 202 fire
+/setblock 207 201 206 obsidian
+/setblock 208 201 206 obsidian
+/setblock 207 205 206 obsidian
+/setblock 208 205 206 obsidian
+/setblock 206 202 206 obsidian
+/setblock 206 203 206 obsidian
+/setblock 206 204 206 obsidian
+/setblock 209 202 206 obsidian
+/setblock 209 203 206 obsidian
+/setblock 209 204 206 obsidian
+/setblock 207 202 206 fire
+/give @p minecraft:clock
+/give @p minecraft:compass
+wait 3
+/tp 208 203 196
+look 0 15
+wait 2
+screenshot
+wait 1
+screenshot
+wait 1
+screenshot
+/setblock 208 202 156 glass
+/tp 208 203 156
+look 0 3
+wait 3
+screenshot
+wait 1
+screenshot
+exit

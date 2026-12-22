@@ -1,0 +1,95 @@
+# Entity Culling: mobs and minecarts in open boxes two blocks high, of stone (hidden from the side: not drawn, but a
+# named one's tag, above the walls, is) and of glass (seen: drawn), in front of the main scene's camera at their height;
+# then from above, looking into the boxes (nothing hidden); then from inside a shell of stone (everything hidden, the
+# tags drawn through the walls as the game does); then in third person (no culling). Compare a run against one with
+# -Extra "--jvm-arg -Dichor.option.entityCulling=false" (-Label): the shots should be the same. The culled command
+# logs what the last round of tracing hid ("n of m entities hidden"). 1.8.9 shows no summoned mob's tag (the game's
+# own, as in phase6.txt); 1.7.10 has no NoAI, but its villagers can't leave the boxes.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/gamerule doMobSpawning false
+/tp 150 111 250
+wait 6
+/setblock 150 110 250 glass
+/tp 150 111 250
+# Stone: a named villager and a minecart. Glass: a named villager and a minecart.
+/setblock 142 110 242 stone
+/setblock 143 111 242 stone
+/setblock 143 112 242 stone
+/setblock 141 111 242 stone
+/setblock 141 112 242 stone
+/setblock 142 111 243 stone
+/setblock 142 112 243 stone
+/setblock 142 111 241 stone
+/setblock 142 112 241 stone
+/setblock 138 110 238 stone
+/setblock 139 111 238 stone
+/setblock 139 112 238 stone
+/setblock 137 111 238 stone
+/setblock 137 112 238 stone
+/setblock 138 111 239 stone
+/setblock 138 112 239 stone
+/setblock 138 111 237 stone
+/setblock 138 112 237 stone
+/setblock 144 110 236 glass
+/setblock 145 111 236 glass
+/setblock 145 112 236 glass
+/setblock 143 111 236 glass
+/setblock 143 112 236 glass
+/setblock 144 111 237 glass
+/setblock 144 112 237 glass
+/setblock 144 111 235 glass
+/setblock 144 112 235 glass
+/setblock 136 110 244 glass
+/setblock 137 111 244 glass
+/setblock 137 112 244 glass
+/setblock 135 111 244 glass
+/setblock 135 112 244 glass
+/setblock 136 111 245 glass
+/setblock 136 112 245 glass
+/setblock 136 111 243 glass
+/setblock 136 112 243 glass
+/summon Villager 142.5 111 242.5 {CustomName:"Hidden",CustomNameVisible:1b,NoAI:1b}
+/summon MinecartRideable 138.5 111.1 238.5
+/summon Villager 144.5 111 236.5 {CustomName:"Seen",CustomNameVisible:1b,NoAI:1b}
+/summon MinecartRideable 136.5 111.1 244.5
+/tp 150 111 250
+look 135 0
+wait 3
+screenshot
+culled
+# From above, into the boxes.
+/setblock 147 116 247 glass
+/tp 147 117 247
+look 135 50
+wait 2
+screenshot
+culled
+# Shut in stone a few blocks from the boxes.
+/setblock 146 110 246 stone
+/setblock 146 113 246 stone
+/setblock 147 111 246 stone
+/setblock 147 112 246 stone
+/setblock 145 111 246 stone
+/setblock 145 112 246 stone
+/setblock 146 111 247 stone
+/setblock 146 112 247 stone
+/setblock 146 111 245 stone
+/setblock 146 112 245 stone
+/tp 146 111 246
+look 135 10
+wait 2
+screenshot
+culled
+# Third person, back where they are in view: no culling.
+/tp 150 111 250
+look 135 0
+view 1
+wait 2
+screenshot
+culled
+view 0
+exit

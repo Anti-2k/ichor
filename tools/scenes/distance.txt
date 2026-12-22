@@ -1,0 +1,129 @@
+# Render Distance 12 and then 32 (the game stops at 16 on 1.7.10) seen from up high, then Minimal View Bobbing: walking
+# along a stone walkway in the air with View Bobbing on, three shots half a second apart with the camera's bob (the
+# horizon moves), three without (it stands still while the hand still bobs). On 1.7.10 singleplayer the integrated
+# server sends 20 chunks at most, whatever the render distance.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 208 201 206
+wait 6
+# The walkway, 81 blocks north to south.
+/setblock 208 199 166 stone
+/setblock 208 199 167 stone
+/setblock 208 199 168 stone
+/setblock 208 199 169 stone
+/setblock 208 199 170 stone
+/setblock 208 199 171 stone
+/setblock 208 199 172 stone
+/setblock 208 199 173 stone
+/setblock 208 199 174 stone
+/setblock 208 199 175 stone
+/setblock 208 199 176 stone
+/setblock 208 199 177 stone
+/setblock 208 199 178 stone
+/setblock 208 199 179 stone
+/setblock 208 199 180 stone
+/setblock 208 199 181 stone
+/setblock 208 199 182 stone
+/setblock 208 199 183 stone
+/setblock 208 199 184 stone
+/setblock 208 199 185 stone
+/setblock 208 199 186 stone
+/setblock 208 199 187 stone
+/setblock 208 199 188 stone
+/setblock 208 199 189 stone
+/setblock 208 199 190 stone
+/setblock 208 199 191 stone
+/setblock 208 199 192 stone
+/setblock 208 199 193 stone
+/setblock 208 199 194 stone
+/setblock 208 199 195 stone
+/setblock 208 199 196 stone
+/setblock 208 199 197 stone
+/setblock 208 199 198 stone
+/setblock 208 199 199 stone
+/setblock 208 199 200 stone
+/setblock 208 199 201 stone
+/setblock 208 199 202 stone
+/setblock 208 199 203 stone
+/setblock 208 199 204 stone
+/setblock 208 199 205 stone
+/setblock 208 199 206 stone
+/setblock 208 199 207 stone
+/setblock 208 199 208 stone
+/setblock 208 199 209 stone
+/setblock 208 199 210 stone
+/setblock 208 199 211 stone
+/setblock 208 199 212 stone
+/setblock 208 199 213 stone
+/setblock 208 199 214 stone
+/setblock 208 199 215 stone
+/setblock 208 199 216 stone
+/setblock 208 199 217 stone
+/setblock 208 199 218 stone
+/setblock 208 199 219 stone
+/setblock 208 199 220 stone
+/setblock 208 199 221 stone
+/setblock 208 199 222 stone
+/setblock 208 199 223 stone
+/setblock 208 199 224 stone
+/setblock 208 199 225 stone
+/setblock 208 199 226 stone
+/setblock 208 199 227 stone
+/setblock 208 199 228 stone
+/setblock 208 199 229 stone
+/setblock 208 199 230 stone
+/setblock 208 199 231 stone
+/setblock 208 199 232 stone
+/setblock 208 199 233 stone
+/setblock 208 199 234 stone
+/setblock 208 199 235 stone
+/setblock 208 199 236 stone
+/setblock 208 199 237 stone
+/setblock 208 199 238 stone
+/setblock 208 199 239 stone
+/setblock 208 199 240 stone
+/setblock 208 199 241 stone
+/setblock 208 199 242 stone
+/setblock 208 199 243 stone
+/setblock 208 199 244 stone
+/setblock 208 199 245 stone
+/setblock 208 199 246 stone
+/tp 208 200 206
+look 0 10
+wait 25
+screenshot
+renderDistance 32
+wait 60
+fps
+screenshot
+# F3: the sections loaded and drawn.
+f3
+wait 2
+screenshot
+f3
+look 0 0
+land
+wait 3
+key 17 down
+wait 1
+screenshot
+screenshot
+screenshot
+key 17 up
+option minimalViewBobbing true
+look 180 0
+wait 1
+key 17 down
+wait 1
+screenshot
+screenshot
+screenshot
+key 17 up
+# Back to the title screen before quitting: 1.8.9's integrated server can hang saving a big world when the quit saves
+# it from two threads at once (ThreadedFileIOBase's counters).
+title
+wait 15
+exit

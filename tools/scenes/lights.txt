@@ -1,0 +1,29 @@
+# Dynamic Lights and FPS Counter, at midnight on the main scene's forest canopy: holding a torch with Dynamic Lights off
+# (FPS Counter on), then Fancy, then a torch on the ground in front instead of in the hand (summoned: id 50 on both
+# versions), then Dynamic Lights off again (the light goes).
+fly
+/time set 18000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 150 95 250
+wait 6
+fly
+/tp 150 95 250
+look 135 40
+/give @p torch 1
+wait 3
+option fpsOverlay BASIC
+wait 1
+screenshot
+option dynamicLights FANCY
+wait 3
+screenshot
+/clear @p
+/summon Item ~-3 ~1 ~-3 {Item:{id:50,Count:1}}
+wait 3
+screenshot
+option dynamicLights OFF
+wait 3
+screenshot
+option fpsOverlay OFF
+exit

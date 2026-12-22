@@ -1,0 +1,86 @@
+# A shader pack (-Extra "--jvm-arg -Dichor.debug.shaderPack=<path of a pack>", -Modes vk): noon over land and water
+# with an item in the hand, mobs and chests near, from behind, sunset, night with torches, rain, under water, in a
+# larger window, the Nether and the End. The log says which of the pack's programs don't compile.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/tp 150 95 250
+look 135 25
+wait 6
+fly
+/tp 150 95 250
+look 135 25
+/give @p diamond_sword
+wait 3
+/time set 6000
+wait 1
+screenshot
+view 1
+wait 1
+screenshot
+view 0
+/setblock 146 94 246 stone
+/setblock 146 95 246 chest
+/setblock 148 94 244 stone
+/setblock 148 95 244 torch
+/setblock 144 95 248 stained_glass 14
+/setblock 143 95 247 glowstone
+/summon Cow 145 97 245
+look 135 10
+wait 2
+screenshot
+/time set 12500
+look 90 -5
+wait 2
+screenshot
+look 90 5
+/time set 18000
+look 135 10
+wait 2
+screenshot
+/time set 6000
+/weather rain
+wait 8
+screenshot
+/weather clear
+wait 1
+# Water around the camera.
+1.8.9:/fill 146 100 246 154 108 254 water
+1.7.10:repeat 5 5 /setblock {148+i} 105 {248+j} water
+1.7.10:repeat 5 5 /setblock {148+i} 104 {248+j} water
+1.7.10:repeat 5 5 /setblock {148+i} 103 {248+j} water
+/tp 150 103 250
+look 135 10
+wait 2
+screenshot
+# Another window size: the pack's images are made again.
+/tp 150 110 250
+resize 1280 720
+wait 3
+screenshot
+resize 854 480
+wait 2
+# The Nether and the End, each with programs of its own (see places.txt for the portals).
+/setblock ~ ~ ~ portal
+wait 8
+fly
+/tp -40 90.0 60
+look 0 20
+wait 6
+screenshot
+/setblock ~ ~ ~ portal
+wait 8
+fly
+/tp 150 95.0 250
+wait 2
+/setblock ~ ~ ~ end_portal
+wait 8
+/setblock 0 109 90 obsidian
+/tp 0 110.0 90
+# The server may be slow to answer, and its teleport turns the view back.
+wait 3
+look 180 30
+wait 6
+screenshot
+exit

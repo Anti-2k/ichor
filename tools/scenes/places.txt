@@ -1,0 +1,51 @@
+# What compare.txt doesn't reach: rain, a resized window, the Nether and the End.
+fly
+/time set 6000
+/weather clear
+/tp 150 95 250
+look 135 25
+wait 6
+# Again, now that the chunks are there (see compare.txt).
+fly
+/tp 150 95 250
+look 135 25
+# Rain fades in over five seconds.
+/weather rain
+wait 7
+screenshot
+/weather clear
+resize 1280 720
+wait 3
+screenshot
+resize 640 400
+wait 3
+screenshot
+resize 854 480
+wait 2
+# A portal block where the player is: creative players go through at once.
+/setblock ~ ~ ~ portal
+wait 8
+fly
+/tp -40 90.0 60
+look 0 20
+wait 6
+screenshot
+# Back to the Overworld the same way, and out of the portal the game builds there before its cooldown runs out.
+# Not on 1.7.10 yet: this portal doesn't take the player back there, so its last shot is the Nether's rock.
+/setblock ~ ~ ~ portal
+wait 8
+# Then the End: 1.7.10's end portal block removes itself anywhere but in the Overworld. The feet must touch it, a
+# thin slab at the bottom of its block, so y is 95.0, not 95 (1.7.10 adds half a block to a whole y too).
+fly
+/tp 150 95.0 250
+wait 2
+/setblock ~ ~ ~ end_portal
+wait 8
+# Above the island's edge, looking across it (the dragon moves, so this shot differs a little). On a block of
+# its own: after the dimension change the client may not be flying any more.
+/setblock 0 109 90 obsidian
+/tp 0 110.0 90
+look 180 30
+wait 6
+screenshot
+exit

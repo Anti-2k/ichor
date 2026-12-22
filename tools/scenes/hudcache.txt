@@ -1,0 +1,40 @@
+# HUD Frame Rate (the HUD drawn into an image 30 times a second, the default): survival's hotbar with items (an
+# enchanted sword's glint), hearts, food and XP, chat lines, the crosshair over the sky and over the ground (it inverts
+# what's under it, so it's drawn in every frame), the vignette, F3 and the inventory open over the HUD. Against
+# OpenGL (where the HUD is drawn as the game does) and against -Extra "--jvm-arg -Dichor.option.hudFrameRate=0"
+# with -Label: the shots should be the same.
+option clouds OFF
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+wait 8
+/give @p minecraft:diamond_sword 1
+wait 2
+/enchant @p 16 1
+/give @p minecraft:stone 64
+/give @p minecraft:apple 12
+/give @p minecraft:glass 5
+/xp 25L @p
+/gamemode 0
+/say the HUD's image
+/say a second line of chat
+wait 3
+look 0 -60
+wait 2
+screenshot
+look 45 50
+wait 2
+screenshot
+f3
+wait 2
+screenshot
+f3
+wait 1
+key 18 down
+wait 1
+key 18 up
+wait 2
+screenshot
+close
+wait 1
+exit

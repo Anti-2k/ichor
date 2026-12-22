@@ -1,0 +1,33 @@
+# Normal and specular maps and raw custom textures (tools/maps_pack.py; -Modes vk
+# -ResourcePacks build\testpacks\maps-test-resources.zip -Extra "--jvm-arg -Dichor.debug.shaderPack=<maps-test.zip>").
+# The left half shows normal maps, the right half specular ones. Stone, floor and wall, in both halves: each block red and
+# green over blue and yellow. Red wool (left, upper row): green. Dirt: light blue on the left, black on the right, as everything
+# without a map. The left cow red, the right cow blue. The left edge, from the bottom: red to blue, red to the right
+# and green up, green, red then green, the block atlas. The lowest strip: grey for the floor (the atlas' width over 1024),
+# black for the hand. Shot 2: the same after the resources were read again.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doMobSpawning false
+/tp 0 200 0
+wait 3
+repeat 11 8 /setblock {-5+i} 198 {-7+j} stone
+wait 12
+fly
+/tp 0 199 0
+look 180 20
+repeat 3 2 /setblock {-4+i} {199+j} -6 stone
+repeat 3 2 /setblock {2+i} {199+j} -6 stone
+/setblock -1 199 -6 dirt
+/setblock 0 199 -6 dirt
+/setblock 1 199 -6 dirt
+/setblock -1 200 -6 wool 14
+/summon Cow -2 199 -4
+/summon Cow 3 199 -4
+wait 3
+screenshot
+option customItems false
+wait 10
+screenshot
+exit

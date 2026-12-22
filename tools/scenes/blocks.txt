@@ -1,0 +1,85 @@
+# The block settings, on blocks built in the air: steps of grass, mycelium and podzol (rows z 200, 201, 202; the upper
+# step's +X sides look down onto the lower step), a snowy grass step (z 205), and a fence and a flower next to snow
+# (z 207, 208). The camera stands on a glass block: flying stops if the player lands while the chunks load. Shot
+# with Better Grass OFF, Fast and Fancy, then Better Snow; then the forest of the main scene with Leaves Fancy and
+# Smart.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 208 204 196
+wait 6
+/setblock 208 202 196 glass
+/tp 208 203 196
+look 37 20
+/setblock 200 200 200 grass
+/setblock 201 200 200 grass
+/setblock 202 200 200 grass
+/setblock 203 200 200 grass
+/setblock 204 200 200 grass
+/setblock 200 201 200 grass
+/setblock 201 201 200 grass
+/setblock 200 200 201 mycelium
+/setblock 201 200 201 mycelium
+/setblock 202 200 201 mycelium
+/setblock 203 200 201 mycelium
+/setblock 204 200 201 mycelium
+/setblock 200 201 201 mycelium
+/setblock 201 201 201 mycelium
+/setblock 200 200 202 dirt 2
+/setblock 201 200 202 dirt 2
+/setblock 202 200 202 dirt 2
+/setblock 203 200 202 dirt 2
+/setblock 204 200 202 dirt 2
+/setblock 200 201 202 dirt 2
+/setblock 201 201 202 dirt 2
+/setblock 200 200 205 grass
+/setblock 201 200 205 grass
+/setblock 202 200 205 grass
+/setblock 203 200 205 grass
+/setblock 204 200 205 grass
+/setblock 200 201 205 grass
+/setblock 201 201 205 grass
+/setblock 200 202 205 snow_layer
+/setblock 201 202 205 snow_layer
+/setblock 202 201 205 snow_layer
+/setblock 203 201 205 snow_layer
+/setblock 204 201 205 snow_layer
+/setblock 202 200 207 grass
+/setblock 203 200 207 grass
+/setblock 204 200 207 grass
+/setblock 202 200 208 grass
+/setblock 203 200 208 grass
+/setblock 204 200 208 grass
+/setblock 202 201 207 snow_layer
+/setblock 203 201 207 fence
+/setblock 204 201 207 snow_layer
+/setblock 202 201 208 snow_layer
+/setblock 203 201 208 red_flower
+/setblock 204 201 208 tallgrass 1
+/tp 208 203 196
+look 37 20
+wait 2
+screenshot
+option betterGrass FAST
+wait 3
+screenshot
+option betterGrass FANCY
+wait 3
+screenshot
+option betterSnow true
+wait 3
+screenshot
+option betterGrass OFF
+option betterSnow false
+/tp 150 95 250
+look 135 25
+wait 4
+option trees FANCY
+wait 4
+screenshot
+option trees SMART
+wait 4
+screenshot
+option trees DEFAULT
+exit

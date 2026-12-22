@@ -1,0 +1,54 @@
+# What Iris adds to shader packs (tools/voxel_pack.py; -Modes vk -Extra "--jvm-arg -Dichor.debug.shaderPack=<its zip>").
+# Green is right, red wrong, in every shot: the nine squares at the top, from left to right: setup's compute shader and a
+# storage buffer; begin's; prepare's pass; an image of a colour buffer written by two compute shaders; an image of half
+# the window's size; an indirect dispatch; atomics in fragment shaders; shadowcomp's pass; the camera's position in parts.
+# The terrain up to 30 blocks away is green where the shadow pass noted its block in the volume under its own id, and
+# grey farther away. Water and stained glass are cyan: their second colour buffer isn't blended.
+# Shot 1: shapes on a floor in the air. Shot 2: from another place, between two blocks. Shot 3: the land. Shot 4: in a
+# larger window. Shot 5: the Nether.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/tp 0 200 0
+wait 3
+1.8.9:/fill -8 198 -12 8 198 2 stone
+1.7.10:repeat 11 8 /setblock {-5+i} 198 {-7+j} stone
+1.7.10:wait 12
+fly
+/tp 0 199 0
+look 180 20
+wait 1
+/setblock -4 199 -5 glowstone
+/setblock -3 199 -5 torch 5
+/setblock -2 199 -5 stone_stairs 0
+/setblock -1 199 -5 stone_slab 0
+/setblock 0 199 -5 stone_slab 8
+/setblock 1 199 -5 leaves 4
+/setblock 2 198 -5 grass
+/setblock 2 199 -5 tallgrass 1
+/setblock 3 199 -5 fence
+/setblock 4 199 -5 stained_glass 14
+/setblock 0 199 -6 water
+wait 3
+screenshot
+fly
+/tp -2.3 200.7 -1.4
+look 160 30
+wait 1
+screenshot
+/tp 150 95 250
+look 135 25
+wait 8
+screenshot
+resize 1280 720
+wait 2
+screenshot
+resize 854 480
+/setblock ~ ~ ~ portal
+wait 8
+/tp -40 90.0 60
+look 0 20
+wait 6
+screenshot
+exit

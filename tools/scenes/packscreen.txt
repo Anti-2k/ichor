@@ -1,0 +1,72 @@
+# The shader pack screen (-Modes vk; first copy bsl-shaders.zip and complementary-reimagined.zip into the game
+# directory's shaderpacks folder, and delete their .txt files there). By eye. Shots: 1 the settings screen with its way there, 2 the packs, 3 BSL's settings,
+# 4 the world with BSL behind the screen once applied, 5 a page of BSL's, 6 a search, 7 with Realtime Shadows turned off and
+# Shadow Distance at its most (so the profile is Custom), 8 the world with them: no shadows, 9 the settings reset, 10 the world
+# with them as they were, 11 Complementary, 12 no pack chosen, 13 the world without one.
+/time set 6000
+/weather clear
+/tp 150 95 250
+fly
+look 135 20
+wait 8
+video
+wait 1
+screenshot
+click 30 184
+wait 1
+screenshot
+click 30 48
+wait 2
+screenshot
+click 335 224
+wait 6
+screenshot
+click 170 85
+wait 1
+screenshot
+type shadow
+wait 1
+screenshot
+click 170 65
+click 408 156
+wait 1
+type <back>
+type <back>
+type <back>
+type <back>
+type <back>
+type <back>
+click 150 12
+wait 1
+screenshot
+click 390 224
+wait 1
+close
+wait 6
+screenshot
+video
+click 30 184
+wait 1
+click 215 224
+wait 1
+screenshot
+click 390 224
+wait 1
+close
+wait 6
+screenshot
+video
+click 30 184
+wait 1
+click 30 66
+wait 2
+screenshot
+click 30 30
+wait 1
+screenshot
+click 390 224
+wait 1
+close
+wait 6
+screenshot
+exit

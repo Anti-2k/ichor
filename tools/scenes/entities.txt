@@ -1,0 +1,68 @@
+# Entities and block entities: what occlusion culling and the frustum test of block entities (1.7.10 draws every
+# one within 64 blocks) leave out, and the Entity Distance setting. Compare a run against one with
+# -Dichor.option.occlusionCulling=false (-Label): the shots should be the same, but the last (Entity Distance 25%).
+# Things float in the air in front of the main scene's camera: chests, an ender chest, an enchanting table, a skull,
+# and minecarts standing on stone blocks (entities that keep still).
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/gamerule doMobSpawning false
+/tp 150 95 250
+wait 6
+fly
+/tp 150 95 250
+look 135 25
+/setblock 142 92 244 chest
+/setblock 140 92 244 chest
+/setblock 138 92 244 chest
+/setblock 136 92 244 chest
+/setblock 144 92 240 ender_chest
+/setblock 141 92 239 enchanting_table
+/setblock 146 92 246 skull 1
+/setblock 139 90 243 stone
+/setblock 142 90 240 stone
+/setblock 145 90 237 stone
+/summon MinecartRideable 139.5 91.1 243.5
+/summon MinecartRideable 142.5 91.1 240.5
+/summon MinecartRideable 145.5 91.1 237.5
+wait 4
+fly
+/tp 150 95 250
+look 135 25
+wait 2
+screenshot
+# Turned away: none of them in view.
+look -45 25
+wait 2
+screenshot
+# From below the stone, looking up through the ground at them (hidden by the terrain).
+/tp 145 60 245
+fly
+/tp 145 60 245
+look 135 -60
+wait 3
+screenshot
+fps
+# Third person, back where they are in view.
+/tp 150 95 250
+fly
+/tp 150 95 250
+look 135 25
+view 1
+wait 2
+screenshot
+view 0
+# Further away, then with Entity Distance 25%: the chests (64 blocks) at about 16, the minecarts closer.
+/tp 165 100 265
+fly
+/tp 165 100 265
+look 135 25
+wait 3
+screenshot
+option entityDistance 25
+wait 1
+screenshot
+option entityDistance 100
+exit

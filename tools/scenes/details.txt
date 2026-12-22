@@ -1,0 +1,39 @@
+# The Detail settings, each shot with one changed: as the game draws it, then sky, sun and stars off, fog off (Fog Overworld), fog
+# starting at 20%, and rain (fancy, then off). The view looks towards the sunset over open land.
+fly
+/time set 12800
+/weather clear
+/gamerule doDaylightCycle false
+/tp 150 110 250
+look 270 -10
+wait 8
+fly
+/tp 150 110 250
+look 270 -10
+wait 2
+screenshot
+option sky false
+option sunMoon false
+option stars false
+wait 1
+screenshot
+option sky true
+option sunMoon true
+option stars true
+look 270 10
+option fogOverworld 33
+wait 1
+screenshot
+option fogOverworld 0
+option fogStart 20
+wait 1
+screenshot
+option fogStart 75
+/weather rain
+wait 6
+screenshot
+option rainSnow OFF
+wait 1
+screenshot
+option rainSnow DEFAULT
+exit

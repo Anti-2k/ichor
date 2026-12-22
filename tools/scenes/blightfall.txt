@@ -1,0 +1,30 @@
+# Blightfall's shipped map, from its middle (the save's player stands at the plane, at its edge): a shot on arrival, one when the chunks have
+# settled, then F3's counter every two seconds (as bench.txt). Needs -GameSuffix -blightfall and -WorldTemplate with a
+# copy of the map's save that has cheats on (run\lich-forge-1.7.10-blightfall\templates\blightfall-map), and
+# -Extra "--jvm-arg -Xmx6G"; frame rates with bench.ps1. A new world won't do: the pack's TerrainControl settings
+# were changed after the map was made and no longer generate it (their README).
+/gamemode 1
+fly
+# The middle of the map's island, above the ground (taint and Underground Biomes' ores all around).
+/tp 800 120 1000
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+look 286 8
+wait 6
+screenshot
+# The chunks around finish meshing (about 30 s at render distance 12; the pack's mods add work).
+wait 40
+screenshot
+fps
+wait 2
+fps
+wait 2
+fps
+wait 2
+fps
+wait 2
+fps
+wait 2
+fps
+exit

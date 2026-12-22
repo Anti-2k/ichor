@@ -1,0 +1,43 @@
+# Blightfall's shipped map, a tour for comparing with OpenGL: the save's spot by the plane (the minimap's mob icons),
+# third person, the creative inventory with NEI, F3, the middle of the island by day, looking down, and at night.
+# Needs what blightfall.txt needs (-GameSuffix -blightfall, -WorldTemplate, -Extra "--jvm-arg -Xmx6G").
+option clouds OFF
+/gamemode 1
+# No hostile mobs: the taint's mobs wander in and out of the shots differently in each run.
+/difficulty 0
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+look 286 8
+# The chunks around the save's spot finish meshing.
+wait 35
+screenshot
+view 1
+wait 2
+screenshot
+view 0
+# E: the creative inventory, NEI's panels beside it.
+key 18 down
+wait 1
+key 18 up
+wait 3
+screenshot
+close
+wait 1
+f3
+wait 2
+screenshot
+f3
+# The middle of the map's island.
+/tp 800 120 1000
+look 286 8
+wait 40
+screenshot
+look 200 50
+wait 4
+screenshot
+/time set 18000
+wait 4
+screenshot
+exit

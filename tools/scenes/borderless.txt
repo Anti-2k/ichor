@@ -1,0 +1,39 @@
+# Borderless Fullscreen: in and out of it, from a normal and a maximized window, with the settings screen open, and the
+# setting changed while fullscreen. It takes over the screen for about 30 s, so ask whoever uses the desktop first.
+# The `window` lines: borderless is the monitor's size at 0,0 without a border and not on a monitor of its own, the
+# game draws at that size, and afterwards the window is as before. 1.7.10 goes back from the game's own fullscreen to a
+# window by itself when it doesn't have the focus.
+wait 2
+window
+option borderlessFullscreen true
+fullscreen
+wait 3
+window
+screenshot
+video
+wait 1
+screenshot
+close
+wait 1
+# The game's own fullscreen, and borderless again.
+option borderlessFullscreen false
+wait 4
+window
+option borderlessFullscreen true
+wait 3
+window
+1.8.9:fullscreen
+wait 2
+window
+screenshot
+maximize
+wait 2
+window
+fullscreen
+wait 3
+window
+fullscreen
+wait 2
+window
+screenshot
+exit

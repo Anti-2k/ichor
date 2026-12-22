@@ -1,0 +1,136 @@
+# Block shapes the game's own renderers draw (not full cubes): stairs, slabs, fences, walls, panes, doors, torches,
+# rails, redstone, pistons, plants and the rest, on stone floors built in the air (rows z 200, 203, 206; shapes at y 201).
+# On 1.7.10 the chunk builder threads draw them with bounds of their own (chunk.BlockBounds): run against
+# -Extra "--jvm-arg -Dichor.option.chunkThreads=0 --jvm-arg -Dichor.option.chunkMesher=GAME" (the game's own
+# build on the main thread) and the shots should be the same. Clouds off: they move between the two runs.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+option clouds OFF
+/tp 207 206 214
+wait 6
+/setblock 207 204 214 glass
+/tp 207 205 214
+/setblock 200 200 200 stone
+/setblock 201 200 200 stone
+/setblock 202 200 200 stone
+/setblock 203 200 200 stone
+/setblock 204 200 200 stone
+/setblock 205 200 200 stone
+/setblock 206 200 200 stone
+/setblock 207 200 200 stone
+/setblock 208 200 200 stone
+/setblock 209 200 200 stone
+/setblock 210 200 200 stone
+/setblock 211 200 200 stone
+/setblock 212 200 200 stone
+/setblock 213 200 200 stone
+/setblock 214 200 200 stone
+/setblock 215 200 200 stone
+/setblock 200 200 203 stone
+/setblock 201 200 203 stone
+/setblock 202 200 203 stone
+/setblock 203 200 203 stone
+/setblock 204 200 203 stone
+/setblock 205 200 203 stone
+/setblock 206 200 203 stone
+/setblock 207 200 203 stone
+/setblock 208 200 203 stone
+/setblock 209 200 203 stone
+/setblock 210 200 203 stone
+/setblock 211 200 203 stone
+/setblock 212 200 203 stone
+/setblock 213 200 203 stone
+/setblock 214 200 203 stone
+/setblock 215 200 203 stone
+/setblock 200 200 206 stone
+/setblock 201 200 206 stone
+/setblock 202 200 206 stone
+/setblock 203 200 206 stone
+/setblock 204 200 206 stone
+/setblock 205 200 206 stone
+/setblock 206 200 206 stone
+/setblock 207 200 206 sand
+/setblock 208 200 206 stone
+/setblock 209 200 206 stone
+/setblock 210 200 206 stone
+/setblock 211 200 206 farmland 7
+/setblock 212 200 206 stone
+/setblock 213 200 206 stone
+/setblock 214 200 206 stone
+/setblock 215 200 206 stone
+/setblock 214 200 204 stone
+/setblock 204 201 207 stone
+/setblock 200 201 200 stone_stairs 0
+/setblock 201 201 200 stone_stairs 2
+/setblock 202 201 200 oak_stairs 4
+/setblock 203 201 200 stone_slab 0
+/setblock 204 201 200 stone_slab 8
+/setblock 205 201 200 fence
+/setblock 206 201 200 fence
+/setblock 207 201 200 fence_gate 0
+/setblock 208 201 200 cobblestone_wall
+/setblock 209 201 200 cobblestone_wall
+/setblock 210 201 200 glass_pane
+/setblock 211 201 200 glass_pane
+/setblock 212 201 200 iron_bars
+/setblock 213 201 200 iron_bars
+/setblock 214 201 200 stained_glass_pane 14
+/setblock 215 201 200 anvil 0
+/setblock 200 201 203 wooden_door 0
+/setblock 200 202 203 wooden_door 8
+/setblock 202 201 203 torch 5
+/setblock 203 201 203 rail 0
+/setblock 204 201 203 golden_rail 1
+/setblock 205 201 203 redstone_wire
+/setblock 206 201 203 redstone_wire
+/setblock 207 201 203 lever 5
+/setblock 208 201 203 unpowered_repeater 0
+/setblock 209 201 203 unpowered_comparator 0
+/setblock 210 201 203 hopper 0
+/setblock 211 201 203 cauldron 2
+/setblock 212 201 203 brewing_stand
+/setblock 213 201 203 flower_pot 0
+/setblock 214 201 203 bed 0
+/setblock 215 201 203 ladder 2
+/setblock 215 201 204 stone
+/setblock 214 201 204 bed 8
+/setblock 200 201 206 piston 1
+/setblock 201 201 206 sticky_piston 9
+/setblock 201 202 206 piston_head 9
+/setblock 202 201 206 dragon_egg
+/setblock 203 201 206 end_portal_frame 4
+/setblock 204 201 206 trapdoor 0
+/setblock 205 201 206 stone_pressure_plate
+/setblock 206 201 206 snow_layer 3
+/setblock 207 201 206 deadbush
+/setblock 208 201 206 web
+/setblock 209 201 206 stone_button 5
+/setblock 210 201 206 carpet 14
+/setblock 211 201 206 wheat 7
+/setblock 212 201 206 double_plant 0
+/setblock 212 202 206 double_plant 8
+/setblock 213 201 206 beacon
+/setblock 214 201 206 red_flower 2
+/setblock 215 201 206 enchanting_table
+/tp 207 205 214
+look 180 30
+wait 3
+screenshot
+/setblock 207 202 209 glass
+/tp 207 203 209
+look 180 25
+wait 3
+screenshot
+/setblock 220 203 203 glass
+/tp 220 204 203
+look 90 30
+wait 3
+screenshot
+/setblock 194 203 203 glass
+/tp 194 204 203
+look 270 30
+wait 3
+screenshot
+exit

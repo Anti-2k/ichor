@@ -1,0 +1,53 @@
+# Custom colours (OptiFine's format), with the pack tools/colors_pack.py writes (-ResourcePacks
+# build\testpacks\colors-test.zip). Builds blocks in the sky over seed 1's spawn and takes: the blocks by day (sky,
+# fog, stone palette, grass, leaves, water, lily pad, redstone, stem, hotbar items), the chat's text colours and the XP
+# number, the same at night (lightmap), and a look around under water.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 0 200 -9
+wait 6
+fly
+/setblock 0 199 -9 glass
+/setblock -6 199 0 dirt
+/setblock -6 200 0 tallgrass 1
+/setblock -5 200 0 grass
+/setblock -4 200 0 leaves 1
+/setblock -3 200 0 leaves 2
+/setblock -2 200 0 leaves 0
+/setblock -1 200 0 stone
+/setblock 0 199 0 glass
+/setblock 0 200 1 glass
+/setblock 0 200 -1 glass
+/setblock 1 200 0 stone
+/setblock 0 200 0 water
+/setblock 0 201 0 waterlily
+/setblock 2 199 0 stone
+/setblock 2 200 0 redstone_wire 15
+/setblock 3 199 0 stone
+/setblock 3 200 0 redstone_wire 0
+/setblock 4 199 0 farmland
+/setblock 4 200 0 melon_stem 7
+/setblock 5 199 0 farmland
+/setblock 5 200 0 pumpkin_stem 2
+/tp 0.5 200 -8.5
+land
+look 0 10
+/give @p spawn_egg 1 50
+/give @p potion 1 8197
+/gamemode 0
+/xp 5L
+/tellraw @p {"text":"Yellow text","color":"yellow"}
+wait 3
+screenshot
+/time set 18000
+wait 2
+screenshot
+/gamemode 1
+fly
+/tp 0.5 50 -8.5
+wait 3
+look 0 0
+screenshot
+exit

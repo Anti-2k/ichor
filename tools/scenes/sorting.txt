@@ -1,0 +1,101 @@
+# Translucent faces sorted back to front: a checkerboard of stained glass in many colours with ice and stained panes,
+# in the air, shot from around it; each move is more than a block, so the game re-sorts the nearest sections (on
+# 1.7.10 the chunk builder threads do: chunk.ChunkBuilder.resort). Run against -Extra "--jvm-arg
+# -Dichor.option.chunkThreads=0 --jvm-arg -Dichor.option.chunkMesher=GAME" and the shots should be the same.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+option clouds OFF
+/tp 203 207 212
+wait 6
+/setblock 203 206 212 glass
+/tp 203 207 212
+/setblock 200 200 200 stained_glass 8
+/setblock 202 200 200 stained_glass_pane 5
+/setblock 204 200 200 stained_glass 2
+/setblock 201 200 201 stained_glass 3
+/setblock 203 200 201 stained_glass_pane 0
+/setblock 200 200 202 stained_glass 1
+/setblock 202 200 202 stained_glass_pane 15
+/setblock 204 200 202 stained_glass 12
+/setblock 201 200 203 stained_glass 13
+/setblock 203 200 203 stained_glass_pane 10
+/setblock 200 200 204 stained_glass 11
+/setblock 202 200 204 stained_glass 8
+/setblock 204 200 204 stained_glass_pane 5
+/setblock 201 201 200 stained_glass 1
+/setblock 203 201 200 stained_glass_pane 15
+/setblock 200 201 201 ice
+/setblock 202 201 201 stained_glass 13
+/setblock 204 201 201 stained_glass_pane 10
+/setblock 201 201 202 stained_glass 11
+/setblock 203 201 202 stained_glass 8
+/setblock 200 201 203 stained_glass 9
+/setblock 202 201 203 stained_glass 6
+/setblock 204 201 203 stained_glass 3
+/setblock 201 201 204 stained_glass 4
+/setblock 203 201 204 stained_glass 1
+/setblock 200 202 200 stained_glass 14
+/setblock 202 202 200 stained_glass 11
+/setblock 204 202 200 stained_glass 8
+/setblock 201 202 201 stained_glass 9
+/setblock 203 202 201 stained_glass 6
+/setblock 200 202 202 stained_glass 7
+/setblock 202 202 202 stained_glass 4
+/setblock 204 202 202 stained_glass 1
+/setblock 201 202 203 stained_glass 2
+/setblock 203 202 203 ice
+/setblock 200 202 204 stained_glass_pane 0
+/setblock 202 202 204 stained_glass 14
+/setblock 204 202 204 stained_glass 11
+/setblock 201 203 200 stained_glass 7
+/setblock 203 203 200 stained_glass 4
+/setblock 200 203 201 stained_glass_pane 5
+/setblock 202 203 201 stained_glass 2
+/setblock 204 203 201 ice
+/setblock 201 203 202 stained_glass_pane 0
+/setblock 203 203 202 stained_glass 14
+/setblock 200 203 203 stained_glass_pane 15
+/setblock 202 203 203 stained_glass 12
+/setblock 204 203 203 stained_glass 9
+/setblock 201 203 204 stained_glass_pane 10
+/setblock 203 203 204 stained_glass 7
+/setblock 200 204 200 stained_glass 3
+/setblock 202 204 200 stained_glass_pane 0
+/setblock 204 204 200 stained_glass 14
+/setblock 201 204 201 stained_glass_pane 15
+/setblock 203 204 201 stained_glass 12
+/setblock 200 204 202 stained_glass 13
+/setblock 202 204 202 stained_glass_pane 10
+/setblock 204 204 202 stained_glass 7
+/setblock 201 204 203 stained_glass 8
+/setblock 203 204 203 stained_glass_pane 5
+/setblock 200 204 204 stained_glass 6
+/setblock 202 204 204 stained_glass 3
+/setblock 204 204 204 stained_glass_pane 0
+/tp 203 207 212
+look 180 25
+wait 3
+screenshot
+/setblock 211 205 202 glass
+/tp 211 206 202
+look 90 20
+wait 3
+screenshot
+/setblock 195 202 203 glass
+/tp 195 203 203
+look 270 10
+wait 3
+screenshot
+/setblock 202 208 194 glass
+/tp 202 209 194
+look 0 40
+wait 3
+screenshot
+/setblock 205 201 208 glass
+/tp 205 202 208
+look 160 -10
+wait 3
+screenshot
+exit

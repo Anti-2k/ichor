@@ -1,0 +1,33 @@
+# Smooth Biomes, Swamp Colors and Dynamic FOV, looking down from high above the main scene's forest onto the biomes
+# around it: as the game draws it, then Smooth Biomes off (sharp colour edges at biome borders), Swamp Colors off (only
+# shows where a swamp is in view), and, with a Speed effect widening the view, Dynamic FOV on and off. The camera
+# stands on a glass block: flying stops if the player lands while the chunks load. Clouds are off, as they'd pass
+# between the shots.
+option clouds OFF
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 150 160 250
+wait 6
+/setblock 150 159 250 glass
+/tp 150 160 250
+look 135 55
+wait 4
+screenshot
+option smoothBiomes false
+wait 4
+screenshot
+option smoothBiomes true
+option swampColors false
+wait 4
+screenshot
+option swampColors true
+/effect @p 1 60 4
+wait 2
+screenshot
+option dynamicFov false
+wait 2
+screenshot
+option clouds DEFAULT
+exit

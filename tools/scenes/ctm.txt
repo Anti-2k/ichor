@@ -1,0 +1,75 @@
+# Connected textures: a wall of blocks over seed 1's spawn, one kind per rule of tools/ctm_pack.py's pack (overlay,
+# overlay_ctm, overlay_random, overlay_repeat, overlay_fixed, iron bars), to compare Ichor with the pack on against
+# OptiFine with it (lich-forge, -GameSuffix -optifine, -Modes gl). Seen from the front, from the side and from below.
+fly
+/time set 6000
+/weather clear
+/gamerule doDaylightCycle false
+/tp 2 200 -9
+wait 6
+fly
+/setblock 2 199 -9 glass
+/setblock -6 199 0 stone
+/setblock -6 200 0 stone
+/setblock -6 201 0 stone
+/setblock -5 199 0 stone
+/setblock -5 200 0 stone
+/setblock -5 201 0 stone
+/setblock -4 199 0 stone
+/setblock -4 200 0 stone
+/setblock -4 201 0 stone
+/setblock -7 199 0 dirt
+/setblock -7 200 0 dirt
+/setblock -7 201 0 dirt
+/setblock -7 202 0 dirt
+/setblock -6 202 0 dirt
+/setblock -5 202 0 dirt
+/setblock -4 202 0 dirt
+/setblock -5 200 -1 dirt
+/setblock -2 199 0 planks
+/setblock -2 200 0 planks
+/setblock -2 201 0 planks
+/setblock -1 199 0 planks
+/setblock -1 200 0 planks
+/setblock -1 201 0 planks
+/setblock 0 199 0 planks
+/setblock 0 200 0 planks
+/setblock 0 201 0 planks
+/setblock 2 199 0 cobblestone
+/setblock 2 200 0 cobblestone
+/setblock 2 201 0 cobblestone
+/setblock 3 199 0 cobblestone
+/setblock 3 200 0 cobblestone
+/setblock 3 201 0 cobblestone
+/setblock 5 199 0 stonebrick
+/setblock 5 200 0 stonebrick
+/setblock 5 201 0 stonebrick
+/setblock 6 199 0 stonebrick
+/setblock 6 200 0 stonebrick
+/setblock 6 201 0 stonebrick
+/setblock 8 199 0 brick_block
+/setblock 8 200 0 brick_block
+/setblock 8 201 0 brick_block
+/setblock 10 199 0 iron_bars
+/setblock 10 200 0 iron_bars
+/setblock 10 201 0 iron_bars
+/setblock 11 199 0 iron_bars
+/setblock 11 200 0 iron_bars
+/setblock 11 201 0 iron_bars
+/setblock 12 199 0 iron_bars
+/setblock 12 200 0 iron_bars
+/setblock 12 201 0 iron_bars
+# Standing on the glass block, not flying: flying widens the field of view.
+/tp 2.5 200 -8.5
+land
+look 0 0
+# The chat fades after 10 seconds.
+wait 11
+screenshot
+look 40 0
+wait 1
+screenshot
+look -40 -30
+wait 1
+screenshot
+exit

@@ -1,0 +1,52 @@
+# Frame limits (patch.FrameLimit, as Dynamic FPS): the frameLimit command makes the window count as unfocused, idle
+# and minimized. The fps lines (F3's counter, which counts only frames drawn) should read about 10, 3 and 0, then the
+# usual rate again, and the world time lines go on by about 60 over each 3 s wait whatever the frame rate. The shots
+# before and after the limits should match the run with the mod off (where the frame limits work the same way).
+fly
+/tp 150 95 250
+look 135 25
+wait 5
+screenshot
+fps
+frameLimit unfocused
+wait 3
+fps
+wait 3
+fps
+option idleFrameRate 3
+frameLimit idle
+wait 3
+fps
+wait 3
+fps
+frameLimit minimized
+wait 3
+fps
+wait 3
+fps
+frameLimit focused
+wait 3
+fps
+screenshot
+# OFF: no limit while unfocused.
+option unfocusedFrameRate 0
+frameLimit unfocused
+wait 3
+fps
+frameLimit focused
+f3
+wait 1
+screenshot
+# The window as it is: with Unfocused Frame Rate OFF, idle after a minute without input (no one types in a test
+# window; the mouse moving over it counts) at 3 fps: the first fps line reads the usual rate, the second about 3.
+option unfocusedFrameRate 0
+option idleAfter 1
+frameLimit auto
+wait 20
+fps
+wait 50
+fps
+# Back to the usual rate.
+frameLimit focused
+wait 3
+fps
