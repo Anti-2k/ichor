@@ -24,6 +24,9 @@ layout(location = 9) in vec4 iColor;
 layout(location = 10) in vec2 iTexCoord1; // the current lightmap coordinate, which the game sets for every entity
 layout(location = 11) in int iAttributes; // 1 color, 2 texture coordinate 0, 4 texture coordinate 1, 8 normal: else the current value
 
+// Whether the image drawn into has its top row first (vk.Renderer.targetUpright).
+layout(constant_id = 0) const bool ICHOR_FLIP = true;
+
 layout(std140, set = 0, binding = 0) uniform Fixed {
     mat4 projection;
     mat4 textureMatrix[2];
@@ -85,7 +88,10 @@ void main() {
     vec4 eye = iModelview * object;
     vec4 clip = u.projection * eye;
     // OpenGL's window has y up and depth in [-1, 1]; Vulkan's has y down and depth in [0, 1].
-    clip.y = -clip.y;
+    // A framebuffer object's image is kept as OpenGL has it.
+    if (ICHOR_FLIP) {
+        clip.y = -clip.y;
+    }
     clip.z = (clip.z + clip.w) * 0.5;
     gl_Position = clip;
     gl_PointSize = 1.0;

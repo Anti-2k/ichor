@@ -1508,9 +1508,22 @@ public final class Renderer {
         drawBuffer(buffer, offset, vertices, topology, quads, attributes, compact, state.modelview.top);
     }
 
+    /**
+     * A draw that shows nothing and only sets the framebuffer's alpha, for later draws to blend by: 1.7.10 clears it
+     * in a square around a potion's icon, so that the glint shows on the potion alone. The HUD's image keeps coverage
+     * in its alpha, where that square would count as covered and fill with glint. It's left out there, its depth too:
+     * the glint is then held to the icon by its depth test (GL_EQUAL), as on items without such a square.
+     */
+    private static boolean alphaOnly(State s) {
+        return s.maskAlpha && !s.maskRed && !s.maskGreen && !s.maskBlue;
+    }
+
     /** A draw at the given modelview (a display list's matrix applied without the matrix stack, see {@code Geometry}). */
     private void drawBuffer(long buffer, long offset, int vertices, int topology, boolean quads, int attributes, boolean compact,
                             float[] modelview) {
+        if (target != null && target.premultiplied && alphaOnly(state)) {
+            return;
+        }
         beginPass();
         VkCommandBuffer cmd = frame.commands;
         bindPipeline((quads ? TRIANGLES : topology) | (compact ? COMPACT : 0));
@@ -1891,7 +1904,7 @@ public final class Renderer {
         }
     }
 
-    /** A program's variants by id (in pipeline keys from bit 49): its code with the samplers' units patched in. */
+    /** A program's variants by id (in pipeline keys from bit 50): its code with the samplers' units patched in. */
     private record ProgramVariant(Programs.Program program, int key) {
     }
 
@@ -1907,15 +1920,15 @@ public final class Renderer {
         int key = program.variantKey(compact);
         Integer id = program.variants.get(key);
         if (id == null) {
-            if (nextProgramVariant >= 1 << 15) {
-                // Some 32,000 variants of linked programs: a mod linking in a loop. Draw as without the program.
+            if (nextProgramVariant >= 1 << 14) {
+                // Some 16,000 variants of linked programs: a mod linking in a loop. Draw as without the program.
                 return 0;
             }
             id = nextProgramVariant++;
             program.variants.put(key, id);
             programVariants.put(id, new ProgramVariant(program, key));
         }
-        return (long) id << 49;
+        return (long) id << 50;
     }
 
     /** Forgets a deleted program's variants (their pipelines stay with the others until those are made again). */
@@ -2187,6 +2200,9 @@ public final class Renderer {
             // A framebuffer object of the game's has one sample a pixel: its pipelines are made for its pass.
             key |= 1L << 48;
         }
+        if (targetUpright()) {
+            key |= 1L << 49;
+        }
         if (packing()) {
             ShaderProperties.Blend blend = pack.blend();
             return blend == null ? key : packBlend(key, blend);
@@ -2263,7 +2279,7 @@ public final class Renderer {
             boolean compact = (key & (1L << 47)) != 0;
             long vertexModule = compact ? terrainShader : vertexShader;
             long fragmentModule = fragmentShader;
-            ProgramVariant variant = programVariants.get((int) (key >>> 49));
+            ProgramVariant variant = programVariants.get((int) (key >>> 50));
             long[] programModules = null;
             if (packed != null) {
                 programModules = new long[]{shaderModule(stack, packed.vertexCode(compact)), shaderModule(stack, packed.fragmentCode())};
@@ -2282,8 +2298,9 @@ public final class Renderer {
             }
             stages.get(0).sType$Default().stage(VK_SHADER_STAGE_VERTEX_BIT).module(vertexModule).pName(stack.UTF8("main"));
             stages.get(1).sType$Default().stage(VK_SHADER_STAGE_FRAGMENT_BIT).module(fragmentModule).pName(stack.UTF8("main"));
-            // A pack's own images are kept as OpenGL has them (Glsl's ICHOR_FLIP).
-            boolean upright = packed != null && !packed.window;
+            // A pack's own images and framebuffer objects' are kept as OpenGL has them (Glsl's and fixed.vert's ICHOR_FLIP).
+            boolean packImage = packed != null && !packed.window;
+            boolean upright = packImage || (key & (1L << 49)) != 0;
             if (upright) {
                 VkSpecializationMapEntry.Buffer entry = VkSpecializationMapEntry.calloc(1, stack);
                 entry.get(0).constantID(0).offset(0).size(4);
@@ -2343,7 +2360,7 @@ public final class Renderer {
                     // the shaders flip y: the two cancel, so OpenGL's winding carries over as it is.
                     .frontFace((key & (1L << 34)) != 0 != upright ? VK_FRONT_FACE_CLOCKWISE : VK_FRONT_FACE_COUNTER_CLOCKWISE)
                     .depthBiasEnable((key & (1L << 46)) != 0).lineWidth(1f);
-            boolean single = (key & (1L << 48)) != 0 || upright;
+            boolean single = (key & (1L << 48)) != 0 || packImage;
             VkPipelineMultisampleStateCreateInfo multisample = VkPipelineMultisampleStateCreateInfo.calloc(stack).sType$Default()
                     .rasterizationSamples(single ? VK_SAMPLE_COUNT_1_BIT : samples);
             boolean depthTest = (key & (1L << 27)) != 0 && (packed == null || packed.world);
@@ -2378,7 +2395,7 @@ public final class Renderer {
                     .pViewportState(viewportState).pRasterizationState(rasterization).pMultisampleState(multisample)
                     .pDepthStencilState(depthStencil).pColorBlendState(colorBlend).pDynamicState(dynamic)
                     .layout(packed == null ? pipelineLayout : packed.layout)
-                    .renderPass(upright ? pack.renderPass(packed) : single ? targetPass : renderPass).subpass(0);
+                    .renderPass(packImage ? pack.renderPass(packed) : single ? targetPass : renderPass).subpass(0);
             LongBuffer created = stack.mallocLong(1);
             try {
                 Device.check(vkCreateGraphicsPipelines(gpu.device, VK_NULL_HANDLE, info, null, created), "vkCreateGraphicsPipelines");
@@ -2501,7 +2518,7 @@ public final class Renderer {
             int h = targetHeight;
             if (s.scissorTest) {
                 int x1 = Math.min(targetWidth, s.scissorX + s.scissorWidth);
-                int top = targetHeight - s.scissorY - s.scissorHeight;
+                int top = targetUpright() ? s.scissorY : targetHeight - s.scissorY - s.scissorHeight;
                 int y1 = Math.min(targetHeight, top + s.scissorHeight);
                 x = Math.max(0, s.scissorX);
                 y = Math.max(0, top);
@@ -2660,7 +2677,7 @@ public final class Renderer {
 
     /**
      * glCopyTexSubImage2D: the framebuffer rectangle at OpenGL window coordinates {@code (x, y)} (bottom left)
-     * into the level at {@code (dx, dy)}, rows flipped to OpenGL's bottom-up order.
+     * into the level at {@code (dx, dy)}, rows in OpenGL's bottom-up order (the window's are flipped to it).
      */
     public void copyFramebufferToTexture(Image image, int level, int dx, int dy, int x, int y, int width, int height) {
         Image source = readSource();
@@ -2669,7 +2686,8 @@ public final class Renderer {
         }
         int sourceWidth = targetWidth();
         int sourceHeight = targetHeight();
-        int top = sourceHeight - y - height;
+        boolean upright = targetUpright();
+        int top = upright ? y : sourceHeight - y - height;
         if (frameNumber == traceFrame) {
             LOG.info("trace copy framebuffer ({}, {}) {}x{} to level {} at ({}, {}) of a {}x{} image",
                     x, y, width, height, level, dx, dy, image.width, image.height);
@@ -2689,8 +2707,8 @@ public final class Renderer {
             VkImageBlit.Buffer region = VkImageBlit.calloc(1, stack);
             region.get(0).srcSubresource().aspectMask(VK_IMAGE_ASPECT_COLOR_BIT).layerCount(1);
             region.get(0).dstSubresource().aspectMask(VK_IMAGE_ASPECT_COLOR_BIT).mipLevel(level).layerCount(1);
-            region.get(0).srcOffsets(0).set(x, top + height, 0);
-            region.get(0).srcOffsets(1).set(x + width, top, 1);
+            region.get(0).srcOffsets(0).set(x, upright ? top : top + height, 0);
+            region.get(0).srcOffsets(1).set(x + width, upright ? top + height : top, 1);
             region.get(0).dstOffsets(0).set(dx, dy, 0);
             region.get(0).dstOffsets(1).set(dx + width, dy + height, 1);
             vkCmdBlitImage(frame.commands, source.handle, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, image.handle,
@@ -2717,8 +2735,9 @@ public final class Renderer {
     }
 
     /**
-     * Reads a rectangle of the frame drawn so far (or of the bound framebuffer object) as RGBA8, rows top to bottom,
-     * into {@code target}. {@code y} counts from the image's top. Waits for the GPU. With FXAA, a read of the whole
+     * Reads a rectangle of the frame drawn so far (or of the bound framebuffer object) as RGBA8, in the image's own
+     * order of rows, into {@code into}: top to bottom, or as OpenGL has them with {@link #targetUpright}. {@code y}
+     * counts from the image's first row. Waits for the GPU. With FXAA, a read of the whole
      * window's frame (a screenshot) is of the frame after its pass, as it's shown.
      */
     public void readFramebuffer(int x, int y, int width, int height, long into) {
@@ -2872,9 +2891,18 @@ public final class Renderer {
         return pack != null && pack.active && target == null;
     }
 
-    /** Whether the target's first row is the bottom one, as in OpenGL. */
+    /**
+     * Whether the framebuffer object drawn into keeps its bottom row first, as OpenGL does: its texture is then read
+     * like any other, whichever way it was filled. The window's images have their top row first, and so has the HUD's
+     * ({@code gl.HudTarget}), which stands in for the window.
+     */
+    public boolean targetUpright() {
+        return target != null && !target.premultiplied;
+    }
+
+    /** Whether the first row of what's drawn into is the bottom one, as in OpenGL. */
     private boolean upright() {
-        return packing() && !pack.current.window;
+        return targetUpright() || packing() && !pack.current.window;
     }
 
     void targetsSwitched() {

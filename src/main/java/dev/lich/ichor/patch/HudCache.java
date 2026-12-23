@@ -87,6 +87,15 @@ public final class HudCache {
         }
     }
 
+    /**
+     * How many of a GUI item's glint layers to draw on 1.7.10, of the game's {@code layers}. Each blends by the alpha
+     * under it and leaves 0 there, so in the window only the first one shows. The image's alpha is coverage and stays,
+     * which would show them all: a glint brighter than the same item's in the inventory.
+     */
+    public static int glintLayers(int layers) {
+        return capturing ? 1 : layers;
+    }
+
     /** The image's texture name. */
     public static int texture() {
         return HudTarget.texture();

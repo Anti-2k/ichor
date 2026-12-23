@@ -116,7 +116,9 @@ cache would otherwise go stale.
   (`Vertices`), rewriting primitives Vulkan doesn't have. `Terrain` marks chunk sections' lists, whose quads are kept in a
   compact 20-byte format.
 - `Framebuffers` is `EXT_framebuffer_object`. A framebuffer is a `Renderer.Target` with a single-sampled render pass of its
-  own. `HudTarget` is the target the cached HUD is drawn into, with premultiplied colors.
+  own. Its image has the bottom row first, as OpenGL's textures do (`Renderer.targetUpright`); the window's images have
+  the top row first. `HudTarget` is the target the cached HUD is drawn into, with premultiplied colors and the top row
+  first, as it stands in for the window.
 - `Programs` are mods' GLSL programs. `Glsl` translates GLSL 1.10-1.50 to Vulkan's 4.50, `vk.GlslCompiler` compiles it with
   shaderc, and `vk.Spirv` reads the uniform layout back. A missing stage is the fixed-function one. Errors go to the info
   logs, where mods look, and to the game's log. Not supported: generic vertex attributes, and `gl_FragData` past `[0]`.

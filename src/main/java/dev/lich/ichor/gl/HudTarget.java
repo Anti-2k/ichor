@@ -110,7 +110,8 @@ public final class HudTarget {
             return true;
         }
         // GL_DST_ALPHA: 1.7.10's item glint (GL_DST_ALPHA, GL_ONE), only on the item's own pixels (a depth test of
-        // GL_EQUAL), where the image's alpha is 1 as the window's is.
+        // GL_EQUAL), where the image's alpha is 1 as the window's is. The square 1.7.10 clears the alpha in around a
+        // potion is left out of the image (Renderer.alphaOnly).
         boolean source = switch (s.blendSrcRgb) {
             case GL_ZERO, GL_ONE, GL_SRC_COLOR, GL_ONE_MINUS_SRC_COLOR, GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_DST_ALPHA -> true;
             default -> false;

@@ -456,7 +456,7 @@ final class Textures {
         }
     }
 
-    /** glReadPixels: OpenGL's rows go bottom up, the image's top down. */
+    /** glReadPixels: OpenGL's rows go bottom up, the window's image's top down. */
     static void readPixels(int x, int y, int width, int height, int format, int type, long pixels) {
         Renderer renderer = GL.renderer;
         if (renderer == null || pixels == 0 || width <= 0 || height <= 0) {
@@ -464,8 +464,9 @@ final class Textures {
         }
         long scratch = nmemCalloc((long) width * height, 4);
         try {
-            renderer.readFramebuffer(x, renderer.targetHeight() - y - height, width, height, scratch);
-            convertOut(scratch, width, height, true, format, type, pixels);
+            boolean upright = renderer.targetUpright();
+            renderer.readFramebuffer(x, upright ? y : renderer.targetHeight() - y - height, width, height, scratch);
+            convertOut(scratch, width, height, !upright, format, type, pixels);
         } finally {
             nmemFree(scratch);
         }
