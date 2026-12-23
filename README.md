@@ -1,10 +1,22 @@
+<div align="center">
+
+<img src="docs/img/ichor.svg" alt="Ichor's logo, a golden drop in pixel art" width="160">
+
 # Ichor
 
-**A Vulkan renderer and video settings mod for Minecraft 1.7.10 and 1.8.9.**
+**Vulkan rendering, video settings and shader packs for Minecraft 1.7.10 and 1.8.9.**
 
-Ichor is a client-side mod for [Lich](https://github.com/Anti-2k/lich). It draws the game with Vulkan instead of OpenGL,
-makes the game's renderer faster, and adds OptiFine-style video settings, resource pack features and shader packs.
-One jar works on both game versions, with or without Forge.
+[Download](https://github.com/Anti-2k/ichor/releases/latest) ·
+[Install](#installation) ·
+[Features](#features) ·
+[Performance](#performance) ·
+[Compatibility](#compatibility)
+
+</div>
+
+Ichor is a client-side mod for [Lich](https://github.com/Anti-2k/lich) that draws Minecraft with Vulkan instead of
+OpenGL. It also makes the game's own render code faster and adds what players use OptiFine for: detailed video settings,
+resource pack features and shader packs. One jar works on both game versions, with or without Forge.
 
 > Tested on Windows x64 only. Linux is supported but untested.
 
@@ -103,8 +115,7 @@ Ichor translates mods' own shaders for Vulkan (**Quality > Mod Shaders**):
 
 You need:
 
-- [Lich](https://github.com/Anti-2k/lich/releases) 0.4.1 or newer (0.4.2 for modpacks that use UniMixins), which runs the
-  game on Java 25
+- [Lich](https://github.com/Anti-2k/lich/releases) 0.5.0 or newer, which runs the game on Java 25
 - a GPU and driver with Vulkan 1.0 or newer
 
 1. Install Lich into a Prism Launcher instance, as [its README](https://github.com/Anti-2k/lich#installing) describes.
@@ -114,8 +125,9 @@ You need:
 
 ## Configuration
 
-Open **Options > Video Settings**. Type to search, right-click an option to step back, and press Apply or Done to apply
-your changes. Zoom is on `C` by default and can be changed in Controls. Settings are saved in `config/ichor.properties`.
+Open **Options > Video Settings**, or press Config on Ichor's page in Lich's Mods screen. Type to search, right-click an
+option to step back, and press Apply or Done to apply your changes. Zoom is on `C` by default and can be changed in
+Controls. Settings are saved in `config/ichor.properties`.
 
 For **shader packs**, put the zips in the game's `shaderpacks` folder and open the Shader Packs screen from Video
 Settings.

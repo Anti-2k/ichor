@@ -3,11 +3,19 @@
   "id": "ichor",
   "version": "${version}",
   "name": "Ichor",
-  "description": "Draws the game with Vulkan instead of OpenGL (Windows and Linux), with a faster renderer and more video settings.",
+  "description": "A Vulkan renderer for Minecraft, with video settings, shader packs and OptiFine's resource pack features. Not compatible with OptiFine itself.",
   "authors": ["Anti-2k"],
+  "website": "https://github.com/Anti-2k/ichor",
+  "issues": "https://github.com/Anti-2k/ichor/issues",
+  "license": "MIT",
+  "credits": [
+    "LWJGL and shaderc, included in the jar",
+    "OptiFine, Sodium, Iris and others, for the ideas"
+  ],
+  "icon": "assets/ichor/icon.png",
   "minecraft": ["1.7.10", "1.8.9"],
   "depends": {
-    "lich": ">=0.4.1",
+    "lich": ">=0.5.0",
     "forge": "optional"
   },
   "entrypoints": {
@@ -21,12 +29,14 @@
         "client": ["dev.lich.ichor.v1_7_10.Client"]
       },
       "mixins": ["mixins.ichor.1_7_10.json"],
-      "accessWidener": "ichor.1_7_10.aw"
+      "accessWidener": "ichor.1_7_10.aw",
+      "config": "dev.lich.ichor.v1_7_10.gui.VideoScreen"
     },
     "1.8.9": {
       "entrypoints": { "client": ["dev.lich.ichor.v1_8_9.Client"] },
       "mixins": ["mixins.ichor.1_8_9.json"],
-      "accessWidener": "ichor.1_8_9.aw"
+      "accessWidener": "ichor.1_8_9.aw",
+      "config": "dev.lich.ichor.v1_8_9.gui.VideoScreen"
     }
   }
 }

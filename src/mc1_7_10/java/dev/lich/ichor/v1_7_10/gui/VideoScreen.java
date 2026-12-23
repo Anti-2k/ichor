@@ -1,5 +1,6 @@
 package dev.lich.ichor.v1_7_10.gui;
 
+import dev.lich.ichor.Ichor;
 import dev.lich.ichor.options.Options;
 import dev.lich.ichor.options.SettingsScreen;
 import net.minecraft.client.gui.GuiScreen;
@@ -9,7 +10,8 @@ import org.lwjgl.input.Mouse;
 
 /**
  * Minecraft 1.7.10's video settings, in place of the game's: the mod's {@link SettingsScreen} (tabs, search,
- * descriptions, staged changes), drawn with the game's rectangles and font and fed its mouse and keys.
+ * descriptions, staged changes), drawn with the game's rectangles and font and fed its mouse and keys. Also the mod's
+ * config screen in Lich's Mods screen ({@code config} in {@code lich.mod.json}).
  */
 public final class VideoScreen extends CanvasScreen implements SettingsScreen.Host {
     private final GuiScreen parent;
@@ -17,6 +19,11 @@ public final class VideoScreen extends CanvasScreen implements SettingsScreen.Ho
     private int scale;
 
     public VideoScreen(GuiScreen parent) {
+        // Only the Mods screen gets here with OptiFine, where no setting would do anything: it then turns its Config
+        // button off and logs this.
+        if (Ichor.optiFine() != null) {
+            throw new IllegalStateException("Ichor is off, as OptiFine is installed: its settings would do nothing");
+        }
         this.parent = parent;
     }
 

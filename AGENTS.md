@@ -58,10 +58,12 @@ JDK 25, installed by hand (toolchain download is off).
 
 - **Lich comes from a source checkout**, through a composite build named `lich`: `../lich` by default,
   `-Plich.dir=<path>` for another. It isn't taken from a Maven repository. The mod needs Lich's `WindowBackend`
-  (0.4.1 or newer).
+  (0.4.1 or newer), and its descriptor what 0.5.0 added for the Mods screen.
 - The build is the `dev.lich.mod` plugin's multi-version mode (`../lich/docs/modding/multi-version.md`).
-  `lich.mod.json`'s `versions` block lists each version's Mixin config, access widener (`ichor.<v>.aw`) and entrypoints
-  by hand.
+  `lich.mod.json`'s `versions` block lists each version's Mixin config, access widener (`ichor.<v>.aw`), entrypoints and
+  config screen by hand.
+- The rest of `lich.mod.json` is the mod's page in Lich's Mods screen (`../lich/docs/modding/lich-mod-json.md`). Its icon,
+  `assets/ichor/icon.png`, is the logo `docs/img/ichor.svg` at 64x64, one pixel for each of the logo's.
 - `modJar` is the plugin's merged, reobfuscated jar plus: LWJGL's Vulkan and shaderc bindings, relocated to
   `dev.lich.ichor.lwjgl` (Lich ships neither, and LaunchClassLoader never loads `org.lwjgl.*` itself), shaderc's Windows
   and Linux libraries, and the renderer's shaders as SPIR-V.
@@ -160,7 +162,8 @@ saved in `config/ichor.properties`; `-Dichor.option.<key>=<value>` overrides one
 - Patches read an option when they run. An option whose change needs work (rebuild chunks, recreate the swapchain)
   registers `onChange`.
 - `SettingsScreen` and `ShaderScreen` hold layout and behavior and draw through a `Canvas`. Each version's
-  `gui.VideoScreen` and `gui.ShadersScreen` give them the game's drawing, mouse and keys.
+  `gui.VideoScreen` and `gui.ShadersScreen` give them the game's drawing, mouse and keys. `VideoScreen` is also what the
+  Config button in Lich's Mods screen opens.
 - Changes are staged until Apply, Done or closing the screen, so their work happens once.
 - The game's own options are `GameSetting`s, applied through the game's setters. Where the mod has an option for the same
   thing, the game's is merged into it and hidden (each version's `MergedOptions`).
